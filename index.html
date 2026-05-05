@@ -1,0 +1,4659 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Campus Connect – Amrita Vishwa Vidyapeetham</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ── THEME VARIABLES ── */
+    :root {
+      --maroon: #6B0F1A;
+      --maroon-dark: #4A0A12;
+      --maroon-deep: #2D0609;
+      --maroon-light: #8B1A28;
+      --maroon-soft: #B5293A;
+      --maroon-muted: #F5E8EA;
+      --maroon-tint: #FDF2F3;
+      --gold: #C9A84C;
+      --gold-light: #E2C675;
+      --gold-pale: #FBF5E0;
+      --cream: #FAF7F2;
+      --white: #FFFFFF;
+      --text-dark: #1A0608;
+      --text-mid: #4A2228;
+      --text-soft: #7A4850;
+      --text-muted: #A87880;
+      --border: rgba(107, 15, 26, 0.12);
+      --border-mid: rgba(107, 15, 26, 0.22);
+      --shadow-sm: 0 4px 12px rgba(107, 15, 26, 0.06);
+      --shadow-md: 0 8px 30px rgba(107, 15, 26, 0.1);
+      --shadow-lg: 0 20px 60px rgba(107, 15, 26, 0.15);
+      --sidebar-bg: #2D0609;
+      --sidebar-text: rgba(255, 255, 255, 0.7);
+      --sidebar-active-bg: rgba(201, 168, 76, 0.15);
+      --card-bg: #FFFFFF;
+      --page-bg: #FAF7F2;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="dark"] {
+      --maroon: #E05060;
+      --maroon-dark: #C03040;
+      --maroon-deep: #1A0608;
+      --maroon-light: #FF6070;
+      --maroon-soft: #FF4055;
+      --maroon-muted: #2A1218;
+      --maroon-tint: #1E0D10;
+      --gold: #E2C675;
+      --gold-light: #F0D890;
+      --gold-pale: #2A2210;
+      --cream: #0F0608;
+      --white: #1A0B0E;
+      --text-dark: #F5E8EA;
+      --text-mid: #D0A0A8;
+      --text-soft: #B08088;
+      --text-muted: #806068;
+      --border: rgba(229, 80, 96, 0.18);
+      --border-mid: rgba(229, 80, 96, 0.28);
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.6);
+      --sidebar-bg: #0F0305;
+      --sidebar-text: rgba(255, 255, 255, 0.6);
+      --sidebar-active-bg: rgba(226, 198, 117, 0.12);
+      --card-bg: #1A0B0E;
+      --page-bg: #0F0608;
+    }
+
+    [data-theme="ocean"] {
+      --maroon: #006699;
+      --maroon-dark: #004466;
+      --maroon-deep: #002233;
+      --maroon-light: #3399CC;
+      --maroon-soft: #0077B3;
+      --maroon-muted: #E6F2F9;
+      --maroon-tint: #F0F8FF;
+      --gold: #00BFFF;
+      --gold-light: #80DFFF;
+      --gold-pale: #E6FAFF;
+      --cream: #F0F8FF;
+      --white: #FFFFFF;
+      --text-dark: #00111A;
+      --text-mid: #00334D;
+      --text-soft: #005580;
+      --text-muted: #6699B3;
+      --border: rgba(0, 102, 153, 0.12);
+      --border-mid: rgba(0, 102, 153, 0.22);
+      --sidebar-bg: #002233;
+      --sidebar-text: rgba(255, 255, 255, 0.7);
+      --sidebar-active-bg: rgba(0, 191, 255, 0.15);
+      --card-bg: #FFFFFF;
+      --page-bg: #F0F8FF;
+    }
+
+    [data-theme="nature"] {
+      --maroon: #2E5C31;
+      --maroon-dark: #1F3D21;
+      --maroon-deep: #0F1F10;
+      --maroon-light: #4A934E;
+      --maroon-soft: #3B753E;
+      --maroon-muted: #EBF2EC;
+      --maroon-tint: #F4F8F4;
+      --gold: #F4A261;
+      --gold-light: #F8C59F;
+      --gold-pale: #FEF6F0;
+      --cream: #FAFBF9;
+      --white: #FFFFFF;
+      --text-dark: #0A140B;
+      --text-mid: #1A331C;
+      --text-soft: #29522D;
+      --text-muted: #6B8E6F;
+      --border: rgba(46, 92, 49, 0.12);
+      --border-mid: rgba(46, 92, 49, 0.22);
+      --sidebar-bg: #0F1F10;
+      --sidebar-text: rgba(255, 255, 255, 0.7);
+      --sidebar-active-bg: rgba(244, 162, 97, 0.15);
+      --card-bg: #FFFFFF;
+      --page-bg: #FAFBF9;
+    }
+
+    [data-theme="sunset"] {
+      --maroon: #E05A47;
+      --maroon-dark: #B33D2D;
+      --maroon-deep: #591A12;
+      --maroon-light: #F08E81;
+      --maroon-soft: #E87160;
+      --maroon-muted: #FCEFEB;
+      --maroon-tint: #FEF7F5;
+      --gold: #FFB347;
+      --gold-light: #FFD199;
+      --gold-pale: #FFF7EB;
+      --cream: #FEFCFA;
+      --white: #FFFFFF;
+      --text-dark: #2B0C08;
+      --text-mid: #591A12;
+      --text-soft: #8C2C1F;
+      --text-muted: #B3685E;
+      --border: rgba(224, 90, 71, 0.12);
+      --border-mid: rgba(224, 90, 71, 0.22);
+      --sidebar-bg: #3D120C;
+      --sidebar-text: rgba(255, 255, 255, 0.7);
+      --sidebar-active-bg: rgba(255, 179, 71, 0.15);
+      --card-bg: #FFFFFF;
+      --page-bg: #FEFCFA;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--page-bg);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    /* ── SPLASH SCREEN ── */
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(135deg, #2D0609 0%, #6B0F1A 50%, #B5293A 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease, visibility 0.6s;
+    }
+
+    #splash.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .splash-logo-ring {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 2px solid rgba(201, 168, 76, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: splashPulse 2s ease-in-out infinite;
+      margin-bottom: 1.5rem;
+    }
+
+    .splash-logo-ring .logo-inner {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(201, 168, 76, 0.15);
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+    }
+
+    .splash-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: #fff;
+      letter-spacing: -0.5px;
+      text-align: center;
+    }
+
+    .splash-sub {
+      color: rgba(226, 198, 117, 0.8);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      margin-top: 0.4rem;
+      font-weight: 500;
+    }
+
+    .splash-bar {
+      width: 180px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 2px;
+      margin-top: 2.5rem;
+      overflow: hidden;
+    }
+
+    .splash-bar-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 2px;
+      animation: splashLoad 2s ease forwards;
+    }
+
+    .splash-tagline {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.75rem;
+      margin-top: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    @keyframes splashPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1
+      }
+
+      50% {
+        transform: scale(1.05);
+        opacity: 0.8
+      }
+    }
+
+    @keyframes splashLoad {
+      0% {
+        width: 0
+      }
+
+      100% {
+        width: 100%
+      }
+    }
+
+    /* ── PAGE STRUCTURE ── */
+    .page {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .page.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    #page-app {
+      flex-direction: row;
+    }
+
+    /* ── AUTH ── */
+    #page-auth {
+      background: linear-gradient(135deg, var(--maroon-deep) 0%, var(--maroon) 55%, var(--maroon-soft) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #page-auth::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    #page-auth::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: rgba(201, 168, 76, 0.06);
+    }
+
+    .auth-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .auth-logo {
+      text-align: center;
+      margin-bottom: 2rem;
+      animation: fadeDown 0.7s ease both;
+    }
+
+    .auth-logo .logo-ring {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 2.2rem;
+      box-shadow: 0 0 40px rgba(201, 168, 76, 0.2);
+    }
+
+    .auth-logo h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      color: #fff;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .auth-logo p {
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      margin-top: 0.3rem;
+      letter-spacing: 1.5px;
+      font-weight: 500;
+    }
+
+    .auth-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 430px;
+      box-shadow: var(--shadow-lg);
+      animation: fadeUp 0.7s ease 0.2s both;
+      border: 1px solid var(--border);
+    }
+
+    .auth-tabs {
+      display: flex;
+      background: var(--maroon-tint);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      margin-bottom: 2rem;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 0.6rem;
+      text-align: center;
+      cursor: pointer;
+      border-radius: calc(var(--radius-md) - 2px);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-soft);
+      transition: var(--transition);
+      border: none;
+      background: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .auth-tab.active {
+      background: var(--maroon);
+      color: white;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-dark);
+      background: var(--card-bg);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--maroon);
+      box-shadow: 0 0 0 3px rgba(107, 15, 26, 0.08);
+    }
+
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-top: 0.4rem;
+    }
+
+    .interest-chip {
+      padding: 0.4rem 0.5rem;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      font-size: 0.75rem;
+      cursor: pointer;
+      text-align: center;
+      transition: var(--transition);
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    .interest-chip.selected {
+      background: var(--maroon);
+      color: white;
+      border-color: var(--maroon);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 0.9rem;
+      background: var(--maroon);
+      color: white;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 0.5rem;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-primary:hover {
+      background: var(--maroon-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    /* ── TRANSITION OVERLAY ── */
+    #login-transition {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: linear-gradient(135deg, #2D0609, #6B0F1A);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s;
+    }
+
+    #login-transition.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .lt-logo {
+      font-size: 4rem;
+      animation: ltPop 0.6s ease;
+    }
+
+    .lt-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: #fff;
+      margin-top: 1rem;
+      animation: fadeUp 0.6s ease 0.2s both;
+    }
+
+    .lt-sub {
+      color: var(--gold-light);
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      animation: fadeUp 0.6s ease 0.4s both;
+    }
+
+    .lt-dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 2rem;
+      animation: fadeUp 0.6s ease 0.5s both;
+    }
+
+    .lt-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: ltDots 1.2s ease infinite;
+    }
+
+    .lt-dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .lt-dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes ltPop {
+      0% {
+        transform: scale(0.5);
+        opacity: 0
+      }
+
+      70% {
+        transform: scale(1.1)
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1
+      }
+    }
+
+    @keyframes ltDots {
+
+      0%,
+      100% {
+        opacity: 0.3;
+        transform: scale(0.8)
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.2)
+      }
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: 264px;
+      min-height: 100vh;
+      background: var(--sidebar-bg);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 200;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .sidebar.closed {
+      transform: translateX(-264px);
+    }
+
+    .sidebar-header {
+      padding: 1.5rem 1.5rem 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .brand-text h2 {
+      font-family: 'Playfair Display', serif;
+      color: white;
+      font-size: 1.1rem;
+      line-height: 1.1;
+    }
+
+    .brand-text p {
+      color: var(--gold-light);
+      font-size: 0.65rem;
+      letter-spacing: 0.8px;
+      margin-top: 2px;
+      opacity: 0.8;
+    }
+
+    .sidebar-user {
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--maroon-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: white;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .user-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .user-info .name {
+      color: white;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-info .roll {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.68rem;
+      margin-top: 1px;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 0.75rem 0;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .sidebar-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-section-label {
+      padding: 0.5rem 1.5rem;
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 0.5rem;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem 1.5rem;
+      cursor: pointer;
+      color: var(--sidebar-text);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: var(--transition);
+      border-left: 3px solid transparent;
+      position: relative;
+      user-select: none;
+    }
+
+    .nav-item:hover {
+      color: white;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-item.active {
+      color: white;
+      background: var(--sidebar-active-bg);
+      border-left-color: var(--gold);
+    }
+
+    .nav-item .nav-icon {
+      font-size: 1rem;
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .nav-item .badge {
+      margin-left: auto;
+      background: var(--maroon-soft);
+      color: white;
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 20px;
+    }
+
+    .sidebar-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .logout-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: var(--transition);
+      background: none;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      flex: 1;
+    }
+
+    .logout-btn:hover {
+      color: #FF6070;
+    }
+
+    .dark-toggle {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      border-radius: 20px;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: var(--transition);
+      color: white;
+    }
+
+    .dark-toggle:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 199;
+    }
+
+    .sidebar-overlay.show {
+      display: block;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .main-content {
+      margin-left: 264px;
+      flex: 1;
+      min-height: 100vh;
+      background: var(--page-bg);
+      transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .main-content.expanded {
+      margin-left: 0;
+    }
+
+    .content-section {
+      display: none;
+    }
+
+    .content-section.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .menu-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--text-mid);
+      transition: var(--transition);
+      display: none;
+    }
+
+    .menu-btn:hover {
+      background: var(--maroon-tint);
+      border-color: var(--maroon);
+    }
+
+    .back-btn {
+      padding: 0 0.8rem;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-mid);
+      transition: var(--transition);
+      font-family: \'DM Sans\', sans-serif;
+    }
+
+    .back-btn:hover {
+      background: var(--maroon-tint);
+      border-color: var(--maroon);
+      color: var(--maroon);
+    }
+
+    .topbar-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      color: var(--maroon-dark);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .notif-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .notif-btn:hover {
+      border-color: var(--maroon);
+      background: var(--maroon-tint);
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--maroon-soft);
+      border: 2px solid var(--card-bg);
+    }
+
+    .notif-count {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: var(--maroon-soft);
+      color: white;
+      font-size: 0.55rem;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--card-bg);
+    }
+
+    .datetime-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--maroon-tint);
+      border: 1px solid var(--border);
+      color: var(--text-mid);
+      padding: 0.35rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .points-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--gold-pale);
+      border: 1.5px solid var(--gold);
+      color: #7A5800;
+      padding: 0.35rem 0.85rem;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--maroon-tint);
+      border-radius: var(--radius-sm);
+      padding: 0.4rem 0.85rem;
+      width: 200px;
+      border: 1.5px solid transparent;
+      transition: var(--transition);
+    }
+
+    .search-bar:focus-within {
+      border-color: var(--maroon);
+      background: var(--card-bg);
+    }
+
+    .search-bar input {
+      background: none;
+      border: none;
+      outline: none;
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      font-family: 'DM Sans', sans-serif;
+      width: 100%;
+    }
+
+    /* ── NOTIFICATIONS PANEL ── */
+    .notif-panel {
+      position: absolute;
+      top: 56px;
+      right: 0;
+      width: 340px;
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      z-index: 300;
+      overflow: hidden;
+      animation: fadeDown 0.2s ease;
+      display: none;
+    }
+
+    .notif-panel.open {
+      display: block;
+    }
+
+    .notif-panel-header {
+      padding: 1rem 1.25rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .notif-panel-header h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .notif-mark-read {
+      font-size: 0.75rem;
+      color: var(--maroon);
+      cursor: pointer;
+      font-weight: 600;
+      background: none;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .notif-item {
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 0.75rem;
+      cursor: pointer;
+      transition: background 0.15s;
+      position: relative;
+    }
+
+    .notif-item:hover {
+      background: var(--maroon-tint);
+    }
+
+    .notif-item.unread::before {
+      content: '';
+      position: absolute;
+      left: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--maroon-soft);
+    }
+
+    .notif-item .notif-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .notif-item .notif-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .notif-item .notif-text {
+      font-size: 0.82rem;
+      color: var(--text-dark);
+      line-height: 1.4;
+    }
+
+    .notif-item .notif-time {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .notif-footer {
+      padding: 0.75rem 1.25rem;
+      text-align: center;
+    }
+
+    .notif-footer button {
+      font-size: 0.82rem;
+      color: var(--maroon);
+      font-weight: 600;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .notif-wrapper {
+      position: relative;
+    }
+
+    /* ── CONTENT SECTIONS ── */
+    .section-pad {
+      padding: 2rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      color: var(--maroon-dark);
+    }
+
+    .section-subtitle {
+      color: var(--text-soft);
+      font-size: 0.88rem;
+      margin-top: 0.3rem;
+    }
+
+    /* ── CARDS & STATS ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .stat-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+      border-color: var(--maroon);
+    }
+
+    .stat-card .stat-icon {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-card .stat-val {
+      font-size: 1.8rem;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      color: var(--maroon);
+    }
+
+    .stat-card .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 1.1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-header h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .card-body {
+      padding: 1.25rem 1.5rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .quick-link {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .quick-link:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--maroon);
+    }
+
+    .quick-link .ql-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .quick-link .ql-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .quick-link .ql-sub {
+      font-size: 0.7rem;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    /* ── FILTER BAR ── */
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-chip {
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-soft);
+      transition: var(--transition);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .filter-chip.active {
+      background: var(--maroon);
+      color: white;
+      border-color: var(--maroon);
+    }
+
+    .filter-chip:hover:not(.active) {
+      border-color: var(--maroon);
+      color: var(--maroon);
+    }
+
+    .tag {
+      padding: 3px 8px;
+      background: var(--maroon-tint);
+      color: var(--maroon);
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    /* ── MATCH CARDS ── */
+    .match-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .match-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-6px);
+      border-color: var(--maroon);
+    }
+
+    .match-card .match-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .avatar-lg {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .match-score {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: var(--maroon);
+    }
+
+    .match-score.high {
+      background: #1A7A4A;
+    }
+
+    .connect-btn {
+      width: 100%;
+      margin-top: 0.75rem;
+      padding: 0.5rem;
+      border: 1.5px solid var(--maroon);
+      color: var(--maroon);
+      background: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .connect-btn:hover,
+    .connect-btn.connected {
+      background: var(--maroon);
+      color: white;
+    }
+
+    /* ── CHAT ── */
+    .chat-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      height: 620px;
+    }
+
+    .chat-sidebar {
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+    }
+
+    .chat-sidebar-header {
+      padding: 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-sidebar-header h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .chat-mode-toggle {
+      display: flex;
+      background: var(--maroon-tint);
+      border-radius: 20px;
+      padding: 2px;
+    }
+
+    .mode-btn {
+      padding: 0.3rem 0.7rem;
+      border-radius: 18px;
+      border: none;
+      background: none;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-soft);
+      transition: var(--transition);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .mode-btn.active {
+      background: var(--maroon);
+      color: white;
+    }
+
+    .chat-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+
+    .chat-item:hover,
+    .chat-item.active {
+      background: var(--maroon-tint);
+    }
+
+    .chat-item .chat-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: white;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .chat-item .chat-name {
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .chat-item .chat-preview {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .chat-item .chat-time {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .chat-main {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--card-bg);
+    }
+
+    .chat-header .chat-name-lg {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+    }
+
+    .chat-header .chat-status {
+      font-size: 0.72rem;
+      color: #1A7A4A;
+    }
+
+    .anon-badge {
+      background: var(--maroon-tint);
+      color: var(--maroon);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-left: auto;
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      background: var(--page-bg);
+    }
+
+    .msg {
+      max-width: 72%;
+    }
+
+    .msg.sent {
+      align-self: flex-end;
+    }
+
+    .msg.recv {
+      align-self: flex-start;
+    }
+
+    .msg-bubble {
+      padding: 0.65rem 1rem;
+      border-radius: 18px;
+      font-size: 0.87rem;
+      line-height: 1.5;
+    }
+
+    .msg.recv .msg-bubble {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text-dark);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.sent .msg-bubble {
+      background: var(--maroon);
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-time {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      text-align: right;
+    }
+
+    .msg.recv .msg-time {
+      text-align: left;
+    }
+
+    .chat-input-bar {
+      padding: 0.85rem 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 0.5rem;
+      background: var(--card-bg);
+    }
+
+    .chat-input-bar input {
+      flex: 1;
+      padding: 0.6rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      font-size: 0.88rem;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      transition: var(--transition);
+      background: var(--card-bg);
+      color: var(--text-dark);
+    }
+
+    .chat-input-bar input:focus {
+      border-color: var(--maroon);
+    }
+
+    .send-btn {
+      width: 40px;
+      height: 40px;
+      background: var(--maroon);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      color: white;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .send-btn:hover {
+      background: var(--maroon-dark);
+      transform: scale(1.05);
+    }
+
+    /* ── NOTES ── */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .note-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .note-card:hover {
+      box-shadow: var(--shadow-sm);
+      border-color: var(--maroon);
+    }
+
+    .note-card .note-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .note-card .note-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .note-card .note-meta {
+      font-size: 0.73rem;
+      color: var(--text-soft);
+      margin-bottom: 0.6rem;
+    }
+
+    .note-card .note-stats {
+      display: flex;
+      gap: 0.75rem;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .download-btn {
+      width: 100%;
+      margin-top: 0.75rem;
+      padding: 0.45rem;
+      background: var(--maroon-tint);
+      color: var(--maroon);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: var(--transition);
+    }
+
+    .download-btn:hover {
+      background: var(--maroon);
+      color: white;
+    }
+
+    .upload-zone {
+      border: 2px dashed var(--border-mid);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      background: var(--maroon-tint);
+    }
+
+    .upload-zone:hover {
+      border-color: var(--maroon);
+      background: var(--maroon-muted);
+    }
+
+    .upload-zone p {
+      color: var(--text-soft);
+      font-size: 0.88rem;
+      margin-top: 0.5rem;
+    }
+
+    .leaderboard-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .leaderboard-item:last-child {
+      border-bottom: none;
+    }
+
+    .rank {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .rank.gold {
+      background: #FFF3D0;
+      color: #B8860B;
+    }
+
+    .rank.silver {
+      background: #F0F0F0;
+      color: #696969;
+    }
+
+    .rank.bronze {
+      background: #F5E6D8;
+      color: #8B4513;
+    }
+
+    .rank.other {
+      background: var(--maroon-tint);
+      color: var(--maroon);
+      font-size: 0.65rem;
+    }
+
+    .lb-pts {
+      margin-left: auto;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--maroon);
+    }
+
+    .lb-bar {
+      width: 80px;
+      height: 4px;
+      background: var(--maroon-tint);
+      border-radius: 2px;
+      margin-left: 0.5rem;
+      overflow: hidden;
+    }
+
+    .lb-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    /* ── SENIORS ── */
+    .senior-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      transition: var(--transition);
+    }
+
+    .senior-card:hover {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .senior-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+
+    .yr4 {
+      background: #FFF3D0;
+      color: #8B5E00;
+    }
+
+    .yr3 {
+      background: var(--maroon-tint);
+      color: var(--maroon);
+    }
+
+    .yr2 {
+      background: #E8F4FF;
+      color: #1A5DAD;
+    }
+
+    .exp-tag {
+      padding: 3px 8px;
+      background: #F0F7FF;
+      color: #1A5DAD;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .expertise-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .rating {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+    }
+
+    .stars {
+      color: var(--gold);
+    }
+
+    /* ── ACTIVITY ── */
+    .activity-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .activity-post {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      transition: var(--transition);
+    }
+
+    .activity-post:hover {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .activity-type {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+
+    .type-canteen {
+      background: #FFF0E0;
+      color: #B05A00;
+    }
+
+    .type-study {
+      background: #E8F4FF;
+      color: #1A5DAD;
+    }
+
+    .type-event {
+      background: var(--maroon-tint);
+      color: var(--maroon);
+    }
+
+    .type-sport {
+      background: #E8FFE8;
+      color: #1A6B1A;
+    }
+
+    .post-msg {
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      margin-bottom: 0.75rem;
+      line-height: 1.5;
+    }
+
+    .join-btn {
+      padding: 0.4rem 1rem;
+      background: var(--maroon);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: var(--transition);
+    }
+
+    .join-btn:hover {
+      background: var(--maroon-dark);
+    }
+
+    .join-btn.joined {
+      background: #E8FFE8;
+      color: #1A6B1A;
+    }
+
+    .post-composer {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .composer-input {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+
+    .composer-input textarea {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 1rem;
+      font-size: 0.88rem;
+      font-family: 'DM Sans', sans-serif;
+      resize: none;
+      outline: none;
+      transition: var(--transition);
+      height: 80px;
+      background: var(--card-bg);
+      color: var(--text-dark);
+    }
+
+    .composer-input textarea:focus {
+      border-color: var(--maroon);
+    }
+
+    .composer-footer {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .type-select-btn {
+      padding: 0.35rem 0.75rem;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      background: none;
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-soft);
+      transition: var(--transition);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .type-select-btn.active {
+      background: var(--maroon);
+      color: white;
+      border-color: var(--maroon);
+    }
+
+    .post-submit {
+      margin-left: auto;
+      padding: 0.4rem 1.25rem;
+      background: var(--maroon);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    /* ── EVENTS ── */
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .cal-day-header {
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      padding: 0.35rem 0;
+      text-transform: uppercase;
+    }
+
+    .cal-day {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.4rem;
+      min-height: 52px;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .cal-day:hover {
+      border-color: var(--maroon);
+      background: var(--maroon-tint);
+    }
+
+    .cal-day.today {
+      border-color: var(--maroon);
+      background: var(--maroon-tint);
+    }
+
+    .cal-day.has-event::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--maroon);
+    }
+
+    .cal-day .day-num {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .cal-day.today .day-num {
+      color: var(--maroon);
+      font-weight: 700;
+    }
+
+    .cal-day.other-month {
+      opacity: 0.35;
+    }
+
+    .event-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .event-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      padding: 1rem;
+      display: flex;
+      gap: 1rem;
+      transition: var(--transition);
+    }
+
+    .event-card:hover {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .event-date-box {
+      background: var(--maroon);
+      color: white;
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.75rem;
+      text-align: center;
+      min-width: 50px;
+      flex-shrink: 0;
+    }
+
+    .event-date-box .ev-day {
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .event-date-box .ev-month {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .event-info h4 {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .event-info p {
+      font-size: 0.77rem;
+      color: var(--text-soft);
+    }
+
+    .event-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 20px;
+      margin-top: 0.4rem;
+      display: inline-block;
+    }
+
+    .ev-tech {
+      background: #E8F4FF;
+      color: #1A5DAD;
+    }
+
+    .ev-cultural {
+      background: var(--maroon-tint);
+      color: var(--maroon);
+    }
+
+    .ev-sports {
+      background: #E8FFE8;
+      color: #1A6B1A;
+    }
+
+    .ev-academic {
+      background: #FFF3D0;
+      color: #8B5E00;
+    }
+
+    .rsvp-btn {
+      margin-left: auto;
+      align-self: flex-start;
+      padding: 0.35rem 0.85rem;
+      border: 1.5px solid var(--maroon);
+      color: var(--maroon);
+      background: none;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: 'DM Sans', sans-serif;
+      white-space: nowrap;
+    }
+
+    .rsvp-btn:hover,
+    .rsvp-btn.rsvped {
+      background: var(--maroon);
+      color: white;
+    }
+
+    /* ── STUDY ROOMS ── */
+    .study-room-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      transition: var(--transition);
+    }
+
+    .study-room-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .room-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .room-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+    }
+
+    .room-subject {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    .room-meta {
+      display: flex;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .room-member-av {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--card-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: white;
+      margin-left: -8px;
+    }
+
+    .room-member-av:first-child {
+      margin-left: 0;
+    }
+
+    .room-member-count {
+      font-size: 0.73rem;
+      color: var(--text-soft);
+      margin-left: 8px;
+    }
+
+    .live-badge {
+      background: #E8FFE8;
+      color: #1A6B1A;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .live-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #1A6B1A;
+      animation: pulse 1.5s infinite;
+    }
+
+    .join-room-btn {
+      width: 100%;
+      padding: 0.5rem;
+      background: var(--maroon);
+      color: white;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: var(--transition);
+    }
+
+    .join-room-btn:hover {
+      background: var(--maroon-dark);
+    }
+
+    /* ── TIMETABLE ── */
+    .timetable {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .timetable th {
+      background: var(--maroon);
+      color: white;
+      padding: 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .timetable td {
+      padding: 0.55rem;
+      font-size: 0.75rem;
+      border: 1px solid var(--border);
+      text-align: center;
+      vertical-align: top;
+      min-width: 100px;
+      cursor: pointer;
+      transition: background 0.15s;
+      color: var(--text-dark);
+    }
+
+    .timetable td:hover:not(.time-col) {
+      background: var(--maroon-tint);
+    }
+
+    .timetable td.time-col {
+      background: var(--maroon-tint);
+      font-weight: 600;
+      color: var(--maroon);
+      min-width: 72px;
+      cursor: default;
+    }
+
+    .class-block {
+      background: var(--maroon-tint);
+      border-radius: 5px;
+      padding: 0.3rem 0.45rem;
+      text-align: left;
+    }
+
+    .class-block .class-name {
+      font-weight: 600;
+      color: var(--maroon);
+      font-size: 0.75rem;
+    }
+
+    .class-block .class-room {
+      font-size: 0.65rem;
+      color: var(--text-soft);
+    }
+
+    .class-block.lab {
+      background: #E8F4FF;
+    }
+
+    .class-block.lab .class-name {
+      color: #1A5DAD;
+    }
+
+    .class-block.free {
+      background: #E8FFE8;
+    }
+
+    .class-block.free .class-name {
+      color: #1A6B1A;
+    }
+
+    /* ── POLLS ── */
+    .poll-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .poll-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+      border-color: var(--maroon);
+    }
+
+    .poll-question {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+
+    .poll-option {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0.75rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .poll-option:hover {
+      border-color: var(--maroon);
+    }
+
+    .poll-option.voted {
+      border-color: var(--maroon);
+    }
+
+    .poll-option .option-text {
+      font-size: 0.88rem;
+      color: var(--text-dark);
+      z-index: 1;
+      flex: 1;
+    }
+
+    .poll-option .option-pct {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--maroon);
+      z-index: 1;
+    }
+
+    .poll-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      background: var(--maroon-tint);
+      transition: width 0.5s ease;
+      z-index: 0;
+    }
+
+    .poll-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+    }
+
+    /* ── CONFESSIONS ── */
+    .confession-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      transition: var(--transition);
+    }
+
+    .confession-card:hover {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .anon-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--maroon-tint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .confession-id {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .confession-time {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    .confession-body {
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      line-height: 1.6;
+      margin-bottom: 0.75rem;
+    }
+
+    .reaction-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: none;
+      font-size: 0.75rem;
+      cursor: pointer;
+      color: var(--text-soft);
+      transition: var(--transition);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .reaction-btn:hover,
+    .reaction-btn.reacted {
+      border-color: var(--maroon);
+      color: var(--maroon);
+      background: var(--maroon-tint);
+    }
+
+    .conf-academic {
+      background: #E8F4FF;
+      color: #1A5DAD;
+    }
+
+    .conf-hostel {
+      background: var(--maroon-tint);
+      color: var(--maroon);
+    }
+
+    .conf-social {
+      background: #FFF3D0;
+      color: #8B5E00;
+    }
+
+    .conf-rant {
+      background: #FFE8E8;
+      color: #8B1A1A;
+    }
+
+    .tag-filter {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 20px;
+    }
+
+    /* ── LOST & FOUND ── */
+    .lf-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      transition: var(--transition);
+    }
+
+    .lf-card:hover {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lf-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      background: var(--maroon-tint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+    }
+
+    .lf-status {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 20px;
+    }
+
+    .status-lost {
+      background: #FFE8E8;
+      color: #8B1A1A;
+    }
+
+    .status-found {
+      background: #E8FFE8;
+      color: #1A6B1A;
+    }
+
+    .status-claimed {
+      background: var(--maroon-tint);
+      color: var(--maroon);
+    }
+
+    .lf-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+    }
+
+    .lf-desc {
+      font-size: 0.77rem;
+      color: var(--text-soft);
+      margin-top: 0.25rem;
+    }
+
+    .lf-location {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .lf-contact-btn {
+      width: 100%;
+      margin-top: 0.75rem;
+      padding: 0.45rem;
+      border: 1.5px solid var(--maroon);
+      color: var(--maroon);
+      background: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .lf-contact-btn:hover {
+      background: var(--maroon);
+      color: white;
+    }
+
+    /* ── PROFILE ── */
+    .profile-header {
+      background: linear-gradient(135deg, var(--maroon-deep), var(--maroon));
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-header::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .avatar-xl {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--maroon-dark);
+      border: 3px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .p-badge {
+      padding: 4px 10px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      max-width: 480px;
+      width: 90%;
+      max-height: 85vh;
+      overflow-y: auto;
+      animation: fadeUp 0.3s ease;
+      border: 1px solid var(--border);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--maroon-dark);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--text-soft);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .modal-close:hover {
+      background: var(--maroon-tint);
+      color: var(--maroon);
+    }
+
+    .modal-form .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .modal-form label {
+      display: block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 0.35rem;
+    }
+
+    .modal-form input,
+    .modal-form select,
+    .modal-form textarea {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-dark);
+      background: var(--card-bg);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .modal-form input:focus,
+    .modal-form select:focus,
+    .modal-form textarea:focus {
+      border-color: var(--maroon);
+    }
+
+    .modal-form textarea {
+      resize: none;
+      height: 100px;
+    }
+
+    .poll-opt-input {
+      margin-bottom: 0.5rem;
+    }
+
+    /* ── TOAST ── */
+    #toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--maroon-deep);
+      color: white;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-size: 0.87rem;
+      z-index: 9999;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      max-width: 320px;
+      border: 1px solid rgba(201, 168, 76, 0.3);
+    }
+
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ── GREETING ── */
+    .greeting-wave {
+      display: inline-block;
+      animation: wave 2s ease-in-out 1;
+    }
+
+    @keyframes wave {
+
+      0%,
+      100% {
+        transform: rotate(0deg)
+      }
+
+      25% {
+        transform: rotate(20deg)
+      }
+
+      75% {
+        transform: rotate(-10deg)
+      }
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.4
+      }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.4s ease both;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width:900px) {
+      .sidebar {
+        transform: translateX(-264px);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .main-content {
+        margin-left: 0 !important;
+      }
+
+      .menu-btn {
+        display: flex !important;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .quick-links {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .two-col,
+      .three-col {
+        grid-template-columns: 1fr;
+      }
+
+      .notes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .chat-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+
+      .chat-sidebar {
+        display: none;
+      }
+
+      .datetime-pill {
+        display: none;
+      }
+    }
+
+    @media (max-width:500px) {
+      .notes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-links {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .topbar {
+        padding: 0.8rem 1rem;
+      }
+
+      .section-pad {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── SPLASH SCREEN ── -->
+  <div id="splash">
+    <div class="splash-logo-ring">
+      <div class="logo-inner">🎓</div>
+    </div>
+    <div class="splash-title">Campus Connect</div>
+    <div class="splash-sub">AMRITA VISHWA VIDYAPEETHAM · AMARAVATI</div>
+    <div class="splash-bar">
+      <div class="splash-bar-fill"></div>
+    </div>
+    <div class="splash-tagline">Loading your campus experience...</div>
+  </div>
+
+  <!-- ── LOGIN TRANSITION ── -->
+  <div id="login-transition">
+    <div class="lt-logo">🎓</div>
+    <div class="lt-text" id="lt-welcome-text">Welcome back!</div>
+    <div class="lt-sub">Taking you to your campus...</div>
+    <div class="lt-dots">
+      <div class="lt-dot"></div>
+      <div class="lt-dot"></div>
+      <div class="lt-dot"></div>
+    </div>
+  </div>
+
+  <!-- ── AUTH PAGE ── -->
+  <div id="page-auth" class="page active">
+    <div class="auth-container">
+      <div class="auth-logo">
+        <div class="logo-ring">🎓</div>
+        <h1>Campus Connect</h1>
+        <p>AMRITA VISHWA VIDYAPEETHAM · AMARAVATI</p>
+      </div>
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" onclick="switchAuthTab('login',this)">Sign In</button>
+          <button class="auth-tab" onclick="switchAuthTab('signup',this)">Join Now</button>
+        </div>
+        <div id="tab-login" class="tab-content active">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="e.g. Aasritha Dakshinyam" id="login-name">
+          </div>
+          <div class="form-group">
+            <label>Roll Number</label>
+            <input type="text" placeholder="e.g. CB.EN.U4CSE22001" id="login-roll">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" placeholder="Enter your password" id="login-pass">
+          </div>
+          <button class="btn-primary" onclick="doLogin()">Sign In to Campus Connect</button>
+          <p style="text-align:center;font-size:0.78rem;color:var(--text-muted);margin-top:1rem;">Exclusive to <strong
+              style="color:var(--maroon)">Amrita Amaravati</strong> students</p>
+        </div>
+        <div id="tab-signup" class="tab-content">
+          <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your full name" id="su-name">
+          </div>
+          <div class="form-group"><label>Roll Number</label><input type="text" placeholder="AV.SC.U4AIE25001"
+              id="su-roll"></div>
+          <div class="form-group"><label>Department</label>
+            <select id="su-dept">
+              <option>Computer Science & Engineering</option>
+              <option>Electronics & Communication</option>
+              <option>Mechanical Engineering</option>
+              <option>Civil Engineering</option>
+              <option>Electrical Engineering</option>
+              <option>AI & Data Science</option>
+              <option>Robotics & Automation</option>
+              <option>Artifial Intelligence and Machine Learning</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Year of Study</label>
+            <select id="su-year">
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>4th Year</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Pick Your Interests (at least 3)</label>
+            <div class="interests-grid" id="interests-grid">
+              <div class="interest-chip" onclick="toggleInterest(this)">Coding</div>
+              <div class="interest-chip" onclick="toggleInterest(this)">Gaming</div>
+              <div class="interest-chip" onclick="toggleInterest(this)">Music</div>
+              <div class="interest-chip" onclick="toggleInterest(this)">Research</div>
+              <div class="interest-chip" onclick="toggleInterest(this)">Sports</div>
+              <div class="interest-chip" onclick="toggleInterest(this)">Design</div>
+              <div class="interest-chip" onclick="toggleInterest(this)">AI/ML</div>
+              <div class="interest-chip" onclick="toggleInterest(this)">Photo</div>
+              <div class="interest-chip" onclick="toggleInterest(this)">Travel</div>
+              <div class="interest-chip" onclick="toggleInterest(this)">Drama</div>
+              <div class="interest-chip" onclick="toggleInterest(this)">Nature</div>
+              <div class="interest-chip" onclick="toggleInterest(this)">Fitness</div>
+            </div>
+          </div>
+          <div class="form-group"><label>Password</label><input type="password" placeholder="Create a strong password"
+              id="su-pass"></div>
+          <button class="btn-primary" onclick="doSignup()">Create My Campus Profile</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MAIN APP ── -->
+  <div id="page-app" class="page">
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+    <nav class="sidebar" id="main-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-icon">🎓</div>
+          <div class="brand-text">
+            <h2>Campus Connect</h2>
+            <p>AMRITA · AMARAVATI</p>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-user">
+        <div class="avatar" id="sidebar-avatar">??</div>
+        <div class="user-info">
+          <div class="name" id="sidebar-name">Loading...</div>
+          <div class="roll" id="sidebar-roll">— · —</div>
+        </div>
+      </div>
+      <div class="sidebar-nav">
+        <div class="nav-section-label">Main</div>
+        <div class="nav-item active" onclick="showSection('dashboard')"><span class="nav-icon">🏠</span> Dashboard</div>
+        <div class="nav-item" onclick="showSection('matches')"><span class="nav-icon">✨</span> Student Match<span
+            class="badge">8</span></div>
+        <div class="nav-item" onclick="showSection('chat')"><span class="nav-icon">💬</span> Messages<span
+            class="badge">3</span></div>
+        <div class="nav-section-label">Community</div>
+        <div class="nav-item" onclick="showSection('notes')"><span class="nav-icon">📚</span> Notes Hub</div>
+        <div class="nav-item" onclick="showSection('seniors')"><span class="nav-icon">🎓</span> Seniors Connect</div>
+        <div class="nav-item" onclick="showSection('activity')"><span class="nav-icon">📢</span> Activity Feed</div>
+        <div class="nav-item" onclick="showSection('events')"><span class="nav-icon">📅</span> Events Calendar</div>
+        <div class="nav-item" onclick="showSection('studyrooms')"><span class="nav-icon">📖</span> Study Rooms<span
+            class="badge">4</span></div>
+        <div class="nav-item" onclick="showSection('timetable')"><span class="nav-icon">🗓️</span> My Timetable</div>
+        <div class="nav-item" onclick="showSection('polls')"><span class="nav-icon">📊</span> Polls & Surveys</div>
+        <div class="nav-item" onclick="showSection('confessions')"><span class="nav-icon">🕵️</span> Confessions</div>
+        <div class="nav-item" onclick="showSection('lostandfound')"><span class="nav-icon">🔍</span> Lost & Found</div>
+        <div class="nav-section-label">Account</div>
+        <div class="nav-item" onclick="showSection('profile')"><span class="nav-icon">👤</span> My Profile</div>
+      </div>
+      <div class="sidebar-footer">
+        <button class="logout-btn" onclick="doLogout()"><span>⬅️</span> Sign Out</button>
+        <button class="dark-toggle" onclick="openModal('theme-modal')" id="dark-btn" title="Change Theme">🎨
+          Theme</button>
+      </div>
+    </nav>
+
+    <div class="main-content" id="main-content">
+
+      <!-- ── DASHBOARD ── -->
+      <div id="section-dashboard" class="content-section active">
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="menu-btn" onclick="openSidebar()">☰</button>
+            <h1 class="topbar-title" id="dashboard-greeting">Good morning</h1>
+          </div>
+          <div class="topbar-right">
+            <div class="datetime-pill">🕐 <span id="live-time">--:--</span> · <span id="live-date">--</span></div>
+            <div class="points-pill">⭐ <span id="user-points">340</span> pts</div>
+            <div class="notif-wrapper">
+              <button class="notif-btn" onclick="toggleNotifPanel()">🔔<span class="notif-count"
+                  id="notif-count">5</span></button>
+              <div class="notif-panel" id="notif-panel">
+                <div class="notif-panel-header">
+                  <h4>Notifications</h4><button class="notif-mark-read" onclick="markAllRead()">Mark all read</button>
+                </div>
+                <div id="notif-list"></div>
+                <div class="notif-footer"><button onclick="showToast('📬 All notifications loaded')">View all
+                    notifications</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-pad">
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-icon">🤝</div>
+              <div class="stat-val">24</div>
+              <div class="stat-label">Connections</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">📄</div>
+              <div class="stat-val">12</div>
+              <div class="stat-label">Notes Shared</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">⭐</div>
+              <div class="stat-val">340</div>
+              <div class="stat-label">Points Earned</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">🏆</div>
+              <div class="stat-val">#7</div>
+              <div class="stat-label">Leaderboard</div>
+            </div>
+          </div>
+          <div class="quick-links">
+            <div class="quick-link" onclick="showSection('matches')">
+              <div class="ql-icon">✨</div>
+              <div class="ql-label">Find Matches</div>
+              <div class="ql-sub">8 new suggestions</div>
+            </div>
+            <div class="quick-link" onclick="showSection('studyrooms')">
+              <div class="ql-icon">📖</div>
+              <div class="ql-label">Study Rooms</div>
+              <div class="ql-sub">4 live now</div>
+            </div>
+            <div class="quick-link" onclick="showSection('events')">
+              <div class="ql-icon">📅</div>
+              <div class="ql-label">Events</div>
+              <div class="ql-sub">3 this week</div>
+            </div>
+            <div class="quick-link" onclick="showSection('polls')">
+              <div class="ql-icon">📊</div>
+              <div class="ql-label">Polls</div>
+              <div class="ql-sub">2 active</div>
+            </div>
+          </div>
+          <div class="quick-links">
+            <div class="quick-link" onclick="showSection('confessions')">
+              <div class="ql-icon">🕵️</div>
+              <div class="ql-label">Confessions</div>
+              <div class="ql-sub">12 new today</div>
+            </div>
+            <div class="quick-link" onclick="showSection('lostandfound')">
+              <div class="ql-icon">🔍</div>
+              <div class="ql-label">Lost & Found</div>
+              <div class="ql-sub">5 active posts</div>
+            </div>
+            <div class="quick-link" onclick="showSection('timetable')">
+              <div class="ql-icon">🗓️</div>
+              <div class="ql-label">Timetable</div>
+              <div class="ql-sub">Next: OS Lab 2PM</div>
+            </div>
+            <div class="quick-link" onclick="showSection('notes')">
+              <div class="ql-icon">📚</div>
+              <div class="ql-label">Notes Hub</div>
+              <div class="ql-sub">Share & earn</div>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header">
+                <h3>🔥 Top Matches</h3><span
+                  style="font-size:0.78rem;color:var(--maroon);cursor:pointer;font-weight:600;"
+                  onclick="showSection('matches')">See all →</span>
+              </div>
+              <div class="card-body" style="display:flex;flex-direction:column;gap:0.75rem;" id="dash-matches"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3>📅 Upcoming Events</h3><span
+                  style="font-size:0.78rem;color:var(--maroon);cursor:pointer;font-weight:600;"
+                  onclick="showSection('events')">View all →</span>
+              </div>
+              <div class="card-body" style="display:flex;flex-direction:column;gap:0.75rem;" id="dash-events"></div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:1.5rem;">
+            <div class="card-header">
+              <h3>📢 Latest Activity</h3><span
+                style="font-size:0.78rem;color:var(--maroon);cursor:pointer;font-weight:600;"
+                onclick="showSection('activity')">View all →</span>
+            </div>
+            <div class="card-body" style="display:flex;flex-direction:column;gap:0.75rem;" id="dash-activity"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── MATCHES ── -->
+      <div id="section-matches" class="content-section">
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="menu-btn" onclick="openSidebar()">☰</button>
+            <button class="back-btn" onclick="goBack()" title="Go back"><span>←</span> Back</button>
+            <h1 class="topbar-title">Student Match ✨</h1>
+          </div>
+          <div class="topbar-right">
+            <div class="search-bar">🔍 <input placeholder="Search students..." /></div>
+          </div>
+        </div>
+        <div class="section-pad">
+          <div class="section-header">
+            <h2>Your Best Matches</h2>
+            <p class="section-subtitle">Based on your interests, branch & year.</p>
+          </div>
+          <div class="filter-bar">
+            <button class="filter-chip active" onclick="setFilter(this)">All</button>
+            <button class="filter-chip" onclick="setFilter(this)">Same Year</button>
+            <button class="filter-chip" onclick="setFilter(this)">Same Branch</button>
+            <button class="filter-chip" onclick="setFilter(this)">Coding</button>
+            <button class="filter-chip" onclick="setFilter(this)">AI/ML</button>
+            <button class="filter-chip" onclick="setFilter(this)">Sports</button>
+            <button class="filter-chip" onclick="setFilter(this)">Music</button>
+          </div>
+          <div class="three-col" id="matches-grid"></div>
+        </div>
+      </div>
+
+      <!-- ── CHAT ── -->
+      <div id="section-chat" class="content-section">
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="menu-btn" onclick="openSidebar()">☰</button>
+            <button class="back-btn" onclick="goBack()" title="Go back"><span>←</span> Back</button>
+            <h1 class="topbar-title">Messages 💬</h1>
+          </div>
+          <div class="topbar-right">
+            <div class="points-pill">🕵️ Anonymous Mode</div>
+          </div>
+        </div>
+        <div class="section-pad">
+          <div class="chat-layout">
+            <div class="chat-sidebar">
+              <div class="chat-sidebar-header">
+                <h4>Chats</h4>
+                <div class="chat-mode-toggle">
+                  <button class="mode-btn active" onclick="setChatMode('normal',this)">Normal</button>
+                  <button class="mode-btn" onclick="setChatMode('anon',this)">Anon</button>
+                </div>
+              </div>
+              <div class="chat-list" id="chat-list"></div>
+            </div>
+            <div class="chat-main">
+              <div class="chat-header" id="chat-header">
+                <div class="chat-avatar"
+                  style="width:36px;height:36px;border-radius:50%;background:var(--maroon-soft);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:0.82rem;"
+                  id="chat-hdr-av">AV</div>
+                <div>
+                  <div class="chat-name-lg" id="chat-hdr-name">Arjun Varma</div>
+                  <div class="chat-status">● Online</div>
+                </div>
+                <div class="anon-badge" id="anon-badge" style="display:none;">🕵️ Anonymous</div>
+              </div>
+              <div class="messages" id="messages-container">
+                <div class="msg recv">
+                  <div class="msg-bubble">Hey! Saw your match — we both love coding and AI/ML 🤖</div>
+                  <div class="msg-time">10:32 AM</div>
+                </div>
+                <div class="msg sent">
+                  <div class="msg-bubble">Haha yes! Are you working on any projects currently?</div>
+                  <div class="msg-time">10:34 AM</div>
+                </div>
+                <div class="msg recv">
+                  <div class="msg-bubble">Yeah, building a recommendation system for my final year project. What about
+                    you?</div>
+                  <div class="msg-time">10:35 AM</div>
+                </div>
+                <div class="msg sent">
+                  <div class="msg-bubble">That's so cool! Maybe we should collaborate! 🚀</div>
+                  <div class="msg-time">10:37 AM</div>
+                </div>
+                <div class="msg recv">
+                  <div class="msg-bubble">Absolutely! Let's meet in the CS lab tomorrow? 👨‍💻</div>
+                  <div class="msg-time">10:38 AM</div>
+                </div>
+              </div>
+              <div class="chat-input-bar">
+                <input placeholder="Type a message..." id="msg-input" onkeydown="if(event.key==='Enter')sendMessage()">
+                <button class="send-btn" onclick="sendMessage()">➤</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── NOTES HUB ── -->
+      <div id="section-notes" class="content-section">
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="menu-btn" onclick="openSidebar()">☰</button>
+            <button class="back-btn" onclick="goBack()"><span>←</span> Back</button>
+            <h1 class="topbar-title">Notes Hub 📚</h1>
+          </div>
+          <div class="topbar-right">
+            <div class="points-pill">⭐ <span id="user-points-notes">340</span> pts earned</div>
+          </div>
+        </div>
+        <div class="section-pad">
+          <div class="two-col">
+            <div>
+              <div class="section-header">
+                <h2>Browse Notes</h2>
+                <p class="section-subtitle">Download & reward contributors automatically.</p>
+              </div>
+              <div class="filter-bar">
+                <button class="filter-chip active" onclick="setFilter(this)">All</button>
+                <button class="filter-chip" onclick="setFilter(this)">CSE</button>
+                <button class="filter-chip" onclick="setFilter(this)">ECE</button>
+                <button class="filter-chip" onclick="setFilter(this)">Maths</button>
+              </div>
+              <div class="notes-grid" id="notes-grid"></div>
+            </div>
+            <div>
+              <div class="section-header">
+                <h2>Upload Notes</h2>
+                <p class="section-subtitle">Share your notes & earn points when others download.</p>
+              </div>
+              <div class="upload-zone" onclick="showToast('📄 Upload feature opening...')">
+                <div style="font-size:2.5rem;">📤</div>
+                <p><strong>Drop your PDF here</strong> or click to browse</p>
+                <p style="font-size:0.76rem;margin-top:0.3rem;">PDF, DOCX, PPTX · Max 25MB</p>
+              </div>
+              <div class="card" style="margin-top:1.5rem;">
+                <div class="card-header">
+                  <h3>🏆 Top Contributors</h3>
+                </div>
+                <div class="card-body" id="leaderboard-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SENIORS CONNECT ── -->
+      <div id="section-seniors" class="content-section">
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="menu-btn" onclick="openSidebar()">☰</button>
+            <button class="back-btn" onclick="goBack()"><span>←</span> Back</button>
+            <h1 class="topbar-title">Seniors Connect 🎓</h1>
+          </div>
+          <div class="topbar-right">
+            <div class="search-bar">🔍 <input placeholder="Search seniors..." /></div>
+          </div>
+        </div>
+        <div class="section-pad">
+          <div class="section-header">
+            <h2>Connect with Seniors</h2>
+            <p class="section-subtitle">Get guidance on academics, internships & career paths.</p>
+          </div>
+          <div class="filter-bar">
+            <button class="filter-chip active" onclick="setFilter(this)">All</button>
+            <button class="filter-chip" onclick="setFilter(this)">Internships</button>
+            <button class="filter-chip" onclick="setFilter(this)">Placements</button>
+            <button class="filter-chip" onclick="setFilter(this)">Research</button>
+            <button class="filter-chip" onclick="setFilter(this)">GATE</button>
+            <button class="filter-chip" onclick="setFilter(this)">GRE/MS</button>
+          </div>
+          <div class="three-col" id="seniors-grid"></div>
+        </div>
+      </div>
+
+      <!-- ── ACTIVITY FEED ── -->
+      <div id="section-activity" class="content-section">
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="menu-btn" onclick="openSidebar()">☰</button>
+            <button class="back-btn" onclick="goBack()"><span>←</span> Back</button>
+            <h1 class="topbar-title">Activity Feed 📢</h1>
+          </div>
+        </div>
+        <div class="section-pad">
+          <div class="section-header">
+            <h2>What's Happening Now</h2>
+            <p class="section-subtitle">Post what you're up to and find spontaneous companions.</p>
+          </div>
+          <div class="post-composer">
+            <div class="composer-input">
+              <div class="avatar" id="post-avatar">??</div>
+              <textarea id="post-text" placeholder="What are you up to? Looking for someone to join?"></textarea>
+            </div>
+            <div class="composer-footer">
+              <button class="type-select-btn active" onclick="selectPostType(this,'canteen')">🍔 Canteen</button>
+              <button class="type-select-btn" onclick="selectPostType(this,'study')">📖 Study</button>
+              <button class="type-select-btn" onclick="selectPostType(this,'event')">🎉 Event</button>
+              <button class="type-select-btn" onclick="selectPostType(this,'sport')">⚽ Sport</button>
+              <button class="post-submit" onclick="submitPost()">Post Activity</button>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <button class="filter-chip active" onclick="setFilter(this)">All</button>
+            <button class="filter-chip" onclick="setFilter(this)">🍔 Canteen</button>
+            <button class="filter-chip" onclick="setFilter(this)">📖 Study</button>
+            <button class="filter-chip" onclick="setFilter(this)">🎉 Events</button>
+            <button class="filter-chip" onclick="setFilter(this)">⚽ Sports</button>
+          </div>
+          <div class="activity-feed" id="activity-feed"></div>
+        </div>
+      </div>
+
+      <!-- ── EVENTS CALENDAR ── -->
+      <div id="section-events" class="content-section">
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="menu-btn" onclick="openSidebar()">☰</button>
+            <button class="back-btn" onclick="goBack()"><span>←</span> Back</button>
+            <h1 class="topbar-title">Events Calendar 📅</h1>
+          </div>
+          <div class="topbar-right">
+            <div class="datetime-pill">🕐 <span id="ev-live-time">--:--</span></div>
+            <button onclick="openModal('event-modal')"
+              style="padding:0.5rem 1.2rem;background:var(--maroon);color:white;border:none;border-radius:20px;font-size:0.82rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;">+
+              Add Event</button>
+          </div>
+        </div>
+        <div class="section-pad">
+          <div class="two-col">
+            <div>
+              <div class="section-header">
+                <h2 id="cal-month-label">April 2026</h2>
+              </div>
+              <div class="card" style="padding:1.25rem;">
+                <div class="calendar-grid" id="cal-grid"></div>
+              </div>
+            </div>
+            <div>
+              <div class="section-header">
+                <h2>Upcoming Events</h2>
+                <p class="section-subtitle">Don't miss out on campus happenings.</p>
+              </div>
+              <div class="filter-bar">
+                <button class="filter-chip active" onclick="setFilter(this)">All</button>
+                <button class="filter-chip" onclick="setFilter(this)">Tech</button>
+                <button class="filter-chip" onclick="setFilter(this)">Sports</button>
+                <button class="filter-chip" onclick="setFilter(this)">Cultural</button>
+                <button class="filter-chip" onclick="setFilter(this)">Academic</button>
+              </div>
+              <div class="event-list" id="events-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── STUDY ROOMS ── -->
+      <div id="section-studyrooms" class="content-section">
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="menu-btn" onclick="openSidebar()">☰</button>
+            <button class="back-btn" onclick="goBack()"><span>←</span> Back</button>
+            <h1 class="topbar-title">Study Rooms 📖</h1>
+          </div>
+          <div class="topbar-right">
+            <button onclick="openModal('study-modal')"
+              style="padding:0.5rem 1.2rem;background:var(--maroon);color:white;border:none;border-radius:20px;font-size:0.82rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;">+
+              Create Room</button>
+          </div>
+        </div>
+        <div class="section-pad">
+          <div class="section-header">
+            <h2>Live Study Rooms</h2>
+            <p class="section-subtitle">Join a focused study session or start your own.</p>
+          </div>
+          <div class="filter-bar">
+            <button class="filter-chip active" onclick="setFilter(this)">All</button>
+            <button class="filter-chip" onclick="setFilter(this)">CSE</button>
+            <button class="filter-chip" onclick="setFilter(this)">ECE</button>
+            <button class="filter-chip" onclick="setFilter(this)">AI/ML</button>
+            <button class="filter-chip" onclick="setFilter(this)">Open to All</button>
+          </div>
+          <div class="three-col" id="study-rooms-grid"></div>
+        </div>
+      </div>
+
+      <!-- ── TIMETABLE ── -->
+      <div id="section-timetable" class="content-section">
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="menu-btn" onclick="openSidebar()">☰</button>
+            <button class="back-btn" onclick="goBack()"><span>←</span> Back</button>
+            <h1 class="topbar-title">My Timetable 🗓️</h1>
+          </div>
+          <div class="topbar-right">
+            <div class="points-pill" id="tt-section-label">📍 CSE · 3rd Year · Sec B</div>
+          </div>
+        </div>
+        <div class="section-pad">
+          <div class="section-header">
+            <h2>Weekly Schedule</h2>
+            <p class="section-subtitle">Click any slot to set a reminder.</p>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="timetable" id="timetable-table"></table>
+          </div>
+          <div class="card" style="margin-top:1.5rem;">
+            <div class="card-header">
+              <h3>📌 Today's Classes</h3>
+            </div>
+            <div class="card-body">
+              <div id="today-classes"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── POLLS ── -->
+      <div id="section-polls" class="content-section">
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="menu-btn" onclick="openSidebar()">☰</button>
+            <button class="back-btn" onclick="goBack()"><span>←</span> Back</button>
+            <h1 class="topbar-title">Polls & Surveys 📊</h1>
+          </div>
+          <div class="topbar-right">
+            <button onclick="openModal('poll-modal')"
+              style="padding:0.5rem 1.2rem;background:var(--maroon);color:white;border:none;border-radius:20px;font-size:0.82rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;">+
+              Create Poll</button>
+          </div>
+        </div>
+        <div class="section-pad">
+          <div class="section-header">
+            <h2>Campus Polls</h2>
+            <p class="section-subtitle">Vote & see what your campus community thinks.</p>
+          </div>
+          <div class="filter-bar">
+            <button class="filter-chip active" onclick="setFilter(this)">Active</button>
+            <button class="filter-chip" onclick="setFilter(this)">My Polls</button>
+            <button class="filter-chip" onclick="setFilter(this)">Closed</button>
+          </div>
+          <div class="three-col" id="polls-grid"></div>
+        </div>
+      </div>
+
+      <!-- ── CONFESSIONS ── -->
+      <div id="section-confessions" class="content-section">
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="menu-btn" onclick="openSidebar()">☰</button>
+            <button class="back-btn" onclick="goBack()"><span>←</span> Back</button>
+            <h1 class="topbar-title">Confessions 🕵️</h1>
+          </div>
+          <div class="topbar-right">
+            <div class="points-pill">🔒 100% Anonymous</div>
+          </div>
+        </div>
+        <div class="section-pad">
+          <div class="section-header">
+            <h2>Anonymous Wall</h2>
+            <p class="section-subtitle">Share what's on your mind. Your identity stays hidden — always.</p>
+          </div>
+          <div
+            style="background:var(--card-bg);border-radius:var(--radius-md);border:2px dashed var(--border-mid);padding:1.5rem;margin-bottom:1.5rem;text-align:center;cursor:pointer;transition:var(--transition);"
+            onclick="openModal('confession-modal')"
+            onmouseover="this.style.borderColor='var(--maroon)';this.style.background='var(--maroon-tint)'"
+            onmouseout="this.style.borderColor='var(--border-mid)';this.style.background='var(--card-bg)'">
+            <div style="font-size:2rem;">🎭</div>
+            <p style="color:var(--text-soft);font-size:0.88rem;margin-top:0.5rem;"><strong>Share a confession
+                anonymously</strong> — no one will ever know it's you</p>
+          </div>
+          <div class="filter-bar">
+            <button class="filter-chip active" onclick="setFilter(this)">All</button>
+            <button class="filter-chip" onclick="setFilter(this)">📚 Academic</button>
+            <button class="filter-chip" onclick="setFilter(this)">🏠 Hostel</button>
+            <button class="filter-chip" onclick="setFilter(this)">💬 Social</button>
+            <button class="filter-chip" onclick="setFilter(this)">😤 Rant</button>
+          </div>
+          <div class="three-col" id="confessions-grid"></div>
+        </div>
+      </div>
+
+      <!-- ── LOST & FOUND ── -->
+      <div id="section-lostandfound" class="content-section">
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="menu-btn" onclick="openSidebar()">☰</button>
+            <button class="back-btn" onclick="goBack()"><span>←</span> Back</button>
+            <h1 class="topbar-title">Lost & Found 🔍</h1>
+          </div>
+          <div class="topbar-right">
+            <button onclick="openModal('lf-modal')"
+              style="padding:0.5rem 1.2rem;background:var(--maroon);color:white;border:none;border-radius:20px;font-size:0.82rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;">+
+              Post Item</button>
+          </div>
+        </div>
+        <div class="section-pad">
+          <div class="section-header">
+            <h2>Lost & Found Board</h2>
+            <p class="section-subtitle">Report lost items or help someone recover their belongings.</p>
+          </div>
+          <div class="filter-bar">
+            <button class="filter-chip active" onclick="setFilter(this)">All</button>
+            <button class="filter-chip" onclick="setFilter(this)">🔴 Lost</button>
+            <button class="filter-chip" onclick="setFilter(this)">🟢 Found</button>
+            <button class="filter-chip" onclick="setFilter(this)">Electronics</button>
+            <button class="filter-chip" onclick="setFilter(this)">Books</button>
+          </div>
+          <div class="three-col" id="lf-grid"></div>
+        </div>
+      </div>
+
+      <!-- ── PROFILE ── -->
+      <div id="section-profile" class="content-section">
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="menu-btn" onclick="openSidebar()">☰</button>
+            <button class="back-btn" onclick="goBack()"><span>←</span> Back</button>
+            <h1 class="topbar-title">My Profile 👤</h1>
+          </div>
+        </div>
+        <div class="section-pad">
+          <div class="profile-header">
+            <div class="avatar-xl" id="profile-avatar-xl">??</div>
+            <div class="profile-info" style="flex:1;">
+              <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;" id="profile-name-display">Loading...
+              </h2>
+              <p style="color:rgba(255,255,255,0.7);font-size:0.88rem;margin-top:0.25rem;" id="profile-roll-display">—
+              </p>
+              <div style="display:flex;gap:0.5rem;margin-top:0.75rem;flex-wrap:wrap;">
+                <span class="p-badge">⭐ <span id="profile-pts">340</span> Points</span>
+                <span class="p-badge">🏆 Rank #7</span>
+                <span class="p-badge">🤝 24 Connections</span>
+                <span class="p-badge">📄 12 Notes</span>
+              </div>
+            </div>
+            <button
+              style="padding:0.6rem 1.25rem;background:rgba(255,255,255,0.15);color:white;border:1.5px solid rgba(255,255,255,0.3);border-radius:var(--radius-sm);font-size:0.82rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;"
+              onclick="openEditProfileModal()">Edit Profile</button>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header">
+                <h3>🎯 Interests & Skills</h3>
+              </div>
+              <div class="card-body">
+                <div
+                  style="font-size:0.75rem;font-weight:700;color:var(--text-soft);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:0.6rem;">
+                  Interests</div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.3rem;margin-bottom:1rem;" id="profile-interests">
+                  <span class="tag">💻 Coding</span><span class="tag">🤖 AI/ML</span><span class="tag">📚
+                    Research</span><span class="tag">🎵 Music</span><span class="tag">🎨 Design</span>
+                </div>
+                <div
+                  style="font-size:0.75rem;font-weight:700;color:var(--text-soft);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:0.6rem;">
+                  Technical Skills</div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.3rem;">
+                  <span class="tag">Python</span><span class="tag">Java</span><span class="tag">React</span><span
+                    class="tag">TensorFlow</span><span class="tag">SQL</span>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3>📊 Activity Stats</h3>
+              </div>
+              <div class="card-body">
+                <div style="display:flex;flex-direction:column;gap:0.9rem;">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;font-size:0.83rem;margin-bottom:0.3rem;">
+                      <span style="font-weight:600;">Notes Contribution</span><span
+                        style="color:var(--maroon);font-weight:700;">12 notes</span></div>
+                    <div style="background:var(--maroon-tint);height:5px;border-radius:3px;overflow:hidden;">
+                      <div style="width:48%;height:100%;background:var(--maroon);border-radius:3px;"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="display:flex;justify-content:space-between;font-size:0.83rem;margin-bottom:0.3rem;">
+                      <span style="font-weight:600;">Community Engagement</span><span
+                        style="color:var(--maroon);font-weight:700;">High</span></div>
+                    <div style="background:var(--maroon-tint);height:5px;border-radius:3px;overflow:hidden;">
+                      <div style="width:78%;height:100%;background:var(--gold);border-radius:3px;"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="display:flex;justify-content:space-between;font-size:0.83rem;margin-bottom:0.3rem;">
+                      <span style="font-weight:600;">Activity Posts</span><span
+                        style="color:var(--maroon);font-weight:700;">8 posts</span></div>
+                    <div style="background:var(--maroon-tint);height:5px;border-radius:3px;overflow:hidden;">
+                      <div style="width:32%;height:100%;background:var(--maroon-soft);border-radius:3px;"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="display:flex;justify-content:space-between;font-size:0.83rem;margin-bottom:0.3rem;">
+                      <span style="font-weight:600;">Response Rate</span><span
+                        style="color:var(--maroon);font-weight:700;">95%</span></div>
+                    <div style="background:var(--maroon-tint);height:5px;border-radius:3px;overflow:hidden;">
+                      <div style="width:95%;height:100%;background:#1A7A4A;border-radius:3px;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── MODALS ── -->
+
+  <div class="modal-overlay" id="theme-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Select Theme 🎨</h3><button class="modal-close" onclick="closeModal('theme-modal')">✕</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        <button onclick="setTheme('light')"
+          style="padding:1rem;border-radius:10px;border:1.5px solid var(--border);background:#FAF7F2;color:#1A0608;font-weight:600;cursor:pointer;">☀️
+          Light Theme</button>
+        <button onclick="setTheme('dark')"
+          style="padding:1rem;border-radius:10px;border:1.5px solid var(--border);background:#0F0305;color:#F5E8EA;font-weight:600;cursor:pointer;">🌙
+          Dark Theme</button>
+        <button onclick="setTheme('ocean')"
+          style="padding:1rem;border-radius:10px;border:1.5px solid var(--border);background:#F0F8FF;color:#00111A;font-weight:600;cursor:pointer;">🌊
+          Ocean Theme</button>
+        <button onclick="setTheme('nature')"
+          style="padding:1rem;border-radius:10px;border:1.5px solid var(--border);background:#FAFBF9;color:#0A140B;font-weight:600;cursor:pointer;">🌿
+          Nature Theme</button>
+        <button onclick="setTheme('sunset')"
+          style="padding:1rem;border-radius:10px;border:1.5px solid var(--border);background:#FEFCFA;color:#2B0C08;font-weight:600;cursor:pointer;">🌅
+          Sunset Theme</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="edit-profile-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Edit Profile 👤</h3><button class="modal-close" onclick="closeModal('edit-profile-modal')">✕</button>
+      </div>
+      <div class="modal-form">
+        <div class="form-group"><label>Full Name</label><input type="text" id="edit-name"></div>
+        <div class="form-group"><label>Roll Number</label><input type="text" id="edit-roll"></div>
+        <div class="form-group"><label>Department</label>
+          <select id="edit-dept">
+            <option>Computer Science & Engineering</option>
+            <option>Electronics & Communication</option>
+            <option>Mechanical Engineering</option>
+            <option>Civil Engineering</option>
+            <option>Electrical Engineering</option>
+            <option>AI & Data Science</option>
+            <option>Robotics & Automation</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Year of Study</label>
+          <select id="edit-year">
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="saveProfile()">Save Changes</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="event-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Add Campus Event</h3><button class="modal-close" onclick="closeModal('event-modal')">✕</button>
+      </div>
+      <div class="modal-form">
+        <div class="form-group"><label>Event Name</label><input type="text" placeholder="e.g. TechFest Hackathon"
+            id="ev-name"></div>
+        <div class="form-group"><label>Date</label><input type="date" id="ev-date"></div>
+        <div class="form-group"><label>Time & Venue</label><input type="text" placeholder="e.g. 9 AM · Main Auditorium"
+            id="ev-venue"></div>
+        <div class="form-group"><label>Category</label>
+          <select id="ev-cat">
+            <option value="tech">Tech</option>
+            <option value="cultural">Cultural</option>
+            <option value="sports">Sports</option>
+            <option value="academic">Academic</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="addEvent()">Add Event</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="study-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Create Study Room</h3><button class="modal-close" onclick="closeModal('study-modal')">✕</button>
+      </div>
+      <div class="modal-form">
+        <div class="form-group"><label>Room Name</label><input type="text" placeholder="e.g. DBMS Exam Prep"
+            id="room-name"></div>
+        <div class="form-group"><label>Subject</label><input type="text" placeholder="e.g. Database Management Systems"
+            id="room-subj"></div>
+        <div class="form-group"><label>Location</label><input type="text" placeholder="e.g. Library 2nd Floor, Table 5"
+            id="room-loc"></div>
+        <div class="form-group"><label>Max Members</label><select id="room-max">
+            <option>4</option>
+            <option>6</option>
+            <option>8</option>
+            <option>10</option>
+          </select></div>
+        <div class="form-group"><label>Branch</label><select id="room-branch">
+            <option>CSE</option>
+            <option>ECE</option>
+            <option>AI & DS</option>
+            <option>Mech</option>
+            <option>Open to All</option>
+          </select></div>
+      </div>
+      <button class="btn-primary" onclick="createStudyRoom()">Create Room</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="poll-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Create a Poll</h3><button class="modal-close" onclick="closeModal('poll-modal')">✕</button>
+      </div>
+      <div class="modal-form">
+        <div class="form-group"><label>Question</label><input type="text" placeholder="e.g. Best canteen in campus?"
+            id="poll-q"></div>
+        <div class="form-group">
+          <label>Options</label>
+          <div class="poll-opt-input"><input type="text" placeholder="Option 1" id="poll-opt-1"></div>
+          <div class="poll-opt-input"><input type="text" placeholder="Option 2" id="poll-opt-2"></div>
+          <div class="poll-opt-input"><input type="text" placeholder="Option 3 (optional)" id="poll-opt-3"></div>
+          <div class="poll-opt-input"><input type="text" placeholder="Option 4 (optional)" id="poll-opt-4"></div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="createPoll()">Launch Poll</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="confession-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Post Anonymously 🎭</h3><button class="modal-close" onclick="closeModal('confession-modal')">✕</button>
+      </div>
+      <p style="font-size:0.83rem;color:var(--text-soft);margin-bottom:1.25rem;">Your identity is completely hidden. No
+        logs, no traces.</p>
+      <div class="modal-form">
+        <div class="form-group"><label>Your Confession</label><textarea id="conf-text"
+            placeholder="What's on your mind? Share freely..."></textarea></div>
+        <div class="form-group"><label>Tag</label>
+          <select id="conf-tag">
+            <option value="academic">📚 Academic</option>
+            <option value="hostel">🏠 Hostel Life</option>
+            <option value="social">💬 Social</option>
+            <option value="rant">😤 Rant</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="postConfession()">Post Anonymously</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="lf-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Post Lost / Found Item</h3><button class="modal-close" onclick="closeModal('lf-modal')">✕</button>
+      </div>
+      <div class="modal-form">
+        <div class="form-group"><label>Status</label><select id="lf-status">
+            <option value="lost">🔴 I Lost This</option>
+            <option value="found">🟢 I Found This</option>
+          </select></div>
+        <div class="form-group"><label>Item Name</label><input type="text" placeholder="e.g. Blue Water Bottle"
+            id="lf-item"></div>
+        <div class="form-group"><label>Description</label><textarea id="lf-desc"
+            placeholder="Describe it — color, brand, any details..." style="height:80px;"></textarea></div>
+        <div class="form-group"><label>Location</label><input type="text" placeholder="Where lost/found e.g. CS Lab 3"
+            id="lf-loc"></div>
+        <div class="form-group"><label>Category</label><select id="lf-cat">
+            <option>Electronics</option>
+            <option>Books / Notes</option>
+            <option>Personal Items</option>
+            <option>ID / Cards</option>
+            <option>Clothing</option>
+            <option>Other</option>
+          </select></div>
+      </div>
+      <button class="btn-primary" onclick="postLF()">Post Item</button>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    // ── STATE ──
+    let currentUser = { name: '', roll: '', initials: '', dept: '', year: '' };
+    let currentSection = 'dashboard';
+    let sectionHistory = [];
+    let currentPostType = 'canon';
+    let chatMode = 'normal';
+    let darkMode = false;
+    let confNum = 9990;
+    let unreadNotifs = 5;
+
+    // ── DATA ──
+    const matchData = [
+      { initials: 'AV', name: 'Arjun Varma', branch: 'CSE', year: '3rd Year', score: 97, interests: ['💻 Coding', '🤖 AI/ML', '🎮 Gaming'], bg: 'var(--maroon-soft)' },
+      { initials: 'SR', name: 'Sneha Reddy', branch: 'AI & DS', year: '3rd Year', score: 94, interests: ['📚 Research', '🎨 Design', '🤖 AI/ML'], bg: '#3A6EA5' },
+      { initials: 'KM', name: 'Kiran Murthy', branch: 'CSE', year: '2nd Year', score: 91, interests: ['🎮 Gaming', '🎵 Music', '💻 Coding'], bg: '#6B4A9A' },
+      { initials: 'RJ', name: 'Riya Joshi', branch: 'ECE', year: '3rd Year', score: 88, interests: ['🎵 Music', '🎨 Design', '📸 Photo'], bg: '#A5523A' },
+      { initials: 'DK', name: 'Dev Kumar', branch: 'CSE', year: '4th Year', score: 85, interests: ['💻 Coding', '🏋️ Fitness', '⚽ Sports'], bg: '#2A7A3A' },
+      { initials: 'MS', name: 'Mansi Shah', branch: 'AI & DS', year: '2nd Year', score: 83, interests: ['🤖 AI/ML', '📚 Research', '✈️ Travel'], bg: '#7A4A8A' },
+      { initials: 'VR', name: 'Vikram Rao', branch: 'Mech', year: '3rd Year', score: 79, interests: ['⚽ Sports', '🏋️ Fitness', '🎮 Gaming'], bg: '#8A6A2A' },
+      { initials: 'PL', name: 'Preethi Laxmi', branch: 'CSE', year: '3rd Year', score: 76, interests: ['🎨 Design', '📸 Photo', '💻 Coding'], bg: '#5A3A7A' },
+    ];
+    const notesData = [
+      { icon: '📊', bg: '#FFF3D0', title: 'DBMS Complete Notes', sub: 'Database Management Systems', branch: 'CSE', semester: '5th Sem', downloads: 234, rating: '4.8', uploader: 'Rahul M' },
+      { icon: '🔢', bg: '#E8F4FF', title: 'Linear Algebra Full Set', sub: 'Engineering Mathematics', branch: 'All', semester: '3rd Sem', downloads: 189, rating: '4.7', uploader: 'Deepika P' },
+      { icon: '💻', bg: 'var(--maroon-tint)', title: 'OS Concepts & Practicals', sub: 'Operating Systems', branch: 'CSE', semester: '5th Sem', downloads: 167, rating: '4.6', uploader: 'Vikram C' },
+      { icon: '⚡', bg: '#E8FFE8', title: 'Circuit Theory Notes', sub: 'Electrical Networks', branch: 'ECE', semester: '3rd Sem', downloads: 134, rating: '4.5', uploader: 'Meera S' },
+      { icon: '🤖', bg: '#F0E8FF', title: 'ML Algorithms Cheatsheet', sub: 'Machine Learning', branch: 'AI & DS', semester: '6th Sem', downloads: 198, rating: '4.9', uploader: 'Arjun V' },
+      { icon: '📐', bg: '#FFF0E0', title: 'Engineering Drawing Tips', sub: 'ED Techniques', branch: 'All', semester: '2nd Sem', downloads: 112, rating: '4.3', uploader: 'Riya J' },
+    ];
+    const seniorData = [
+      { initials: 'NK', name: 'Nikhil Krishnamurthy', branch: 'CSE 4th Year', expertise: ['FAANG Prep', 'Leetcode', 'DSA'], rating: '4.9', reviews: 28, badge: 'yr4', placed: 'Google SWE', bg: 'var(--maroon-soft)' },
+      { initials: 'AS', name: 'Ananya Sharma', branch: 'AI & DS 4th Year', expertise: ['ML Research', 'Papers', 'Internships'], rating: '4.8', reviews: 22, badge: 'yr4', placed: 'IIT Research Intern', bg: '#3A6EA5' },
+      { initials: 'RP', name: 'Rohit Prasad', branch: 'CSE 3rd Year', expertise: ['Web Dev', 'React', 'Node.js'], rating: '4.7', reviews: 18, badge: 'yr3', placed: 'Microsoft Intern', bg: '#6B4A9A' },
+      { initials: 'SP', name: 'Shreya Pillai', branch: 'ECE 4th Year', expertise: ['GATE', 'VLSI', 'Embedded'], rating: '4.8', reviews: 15, badge: 'yr4', placed: 'GATE AIR 112', bg: '#A5523A' },
+      { initials: 'VN', name: 'Vishal Nair', branch: 'CSE 3rd Year', expertise: ['Startups', 'Product', 'VC'], rating: '4.6', reviews: 12, badge: 'yr3', placed: 'Co-Founded Startup', bg: '#2A7A3A' },
+      { initials: 'MK', name: 'Meghna Kaur', branch: 'AI & DS 3rd Year', expertise: ['GRE', 'MS Abroad', 'SOP'], rating: '4.7', reviews: 19, badge: 'yr3', placed: 'MS @ UT Austin', bg: '#7A4A8A' },
+    ];
+    const activityData = [
+      { user: 'Aditya Kumar', initials: 'AK', bg: 'var(--maroon-soft)', type: 'canteen', typeLabel: '🍔 Canteen', msg: 'Heading to the main canteen for lunch — anyone want to come? 😄', time: '2 min ago', joins: 2 },
+      { user: 'Meera Subramaniam', initials: 'MS', bg: '#3A6EA5', type: 'study', typeLabel: '📖 Study', msg: 'Starting a DBMS study session in Library 2nd floor — 4 seats available! Exam is in 3 days 😅', time: '15 min ago', joins: 4 },
+      { user: 'Sports Club', initials: 'SC', bg: '#2A7A3A', type: 'sport', typeLabel: '⚽ Sport', msg: 'Friendly cricket match at the ground today at 5PM. We need 3 more players to make up the team!', time: '32 min ago', joins: 7 },
+      { user: 'Riya Joshi', initials: 'RJ', bg: '#A5523A', type: 'event', typeLabel: '🎉 Event', msg: 'Attending the Tech Fest hackathon orientation at 3PM in Seminar Hall. Anyone want to come together?', time: '1 hr ago', joins: 5 },
+    ];
+    const leaderboardData = [
+      { initials: 'RM', bg: 'var(--maroon-soft)', name: 'Rahul Menon', notes: 28, pts: 820 },
+      { initials: 'DP', bg: '#3A6EA5', name: 'Deepika P', notes: 22, pts: 680 },
+      { initials: 'VC', bg: '#6B4A9A', name: 'Vikram C', notes: 19, pts: 590 },
+      { initials: 'AS', bg: '#A5523A', name: 'Ananya S', notes: 16, pts: 480 },
+      { initials: 'AV', bg: '#2A7A3A', name: 'Arjun V', notes: 15, pts: 450 },
+    ];
+    const chatData = [
+      { initials: 'AV', bg: 'var(--maroon-soft)', name: 'Arjun Varma', preview: "Absolutely! Let's meet in the CS lab", time: '10:38 AM', unread: true },
+      { initials: 'SR', bg: '#3A6EA5', name: 'Sneha Reddy', preview: 'Hey! Did you see the match percentage?', time: '9:15 AM', unread: true },
+      { initials: 'GR', bg: '#6B4A9A', name: 'CSE 3rd Year Group', preview: 'Vikram: notes for tomorrow?', time: 'Yesterday', unread: false },
+      { initials: 'KM', bg: '#A5523A', name: 'Kiran Murthy', preview: 'See you at the hackathon!', time: 'Yesterday', unread: false },
+      { initials: '📢', bg: 'var(--maroon)', name: 'Campus Announcements', preview: 'New library timing from Monday...', time: 'Mon', unread: false },
+    ];
+    const eventsData = [
+      { day: 27, month: 'APR', title: 'TechFest Hackathon 2026', venue: 'Main Auditorium · 9 AM – 9 PM', cat: 'tech', catLabel: '🖥️ Tech', rsvp: false },
+      { day: 28, month: 'APR', title: 'Cultural Night – Raga & Rhythm', venue: 'Open Air Stage · 6 PM', cat: 'cultural', catLabel: '🎭 Cultural', rsvp: false },
+      { day: 29, month: 'APR', title: 'Inter-College Cricket', venue: 'Sports Ground · 10 AM', cat: 'sports', catLabel: '⚽ Sports', rsvp: false },
+      { day: 30, month: 'APR', title: 'Guest Lecture: AI in Healthcare', venue: 'Seminar Hall A · 3 PM', cat: 'academic', catLabel: '📚 Academic', rsvp: false },
+      { day: 2, month: 'MAY', title: 'End Semester Exam Schedule', venue: 'Notice Board + App', cat: 'academic', catLabel: '📚 Academic', rsvp: false },
+    ];
+    const studyRoomsData = [
+      { icon: '📊', bg: '#FFF3D0', name: 'DBMS Exam Prep', subject: 'Database Management Systems', loc: 'Library · 2nd Floor', time: '2:00 PM – 6:00 PM', branch: 'CSE', max: 6, members: [{ i: 'AV', bg: 'var(--maroon-soft)' }, { i: 'SR', bg: '#3A6EA5' }, { i: 'KM', bg: '#6B4A9A' }], live: true },
+      { icon: '🤖', bg: '#E8F4FF', name: 'ML Paper Review', subject: 'Machine Learning', loc: 'CS Lab 2', time: '3:30 PM – 7:00 PM', branch: 'AI & DS', max: 8, members: [{ i: 'MS', bg: '#7A4A8A' }, { i: 'DK', bg: '#2A7A3A' }], live: true },
+      { icon: '⚡', bg: '#E8FFE8', name: 'Circuit Theory Drill', subject: 'Electronic Circuits', loc: 'ECE Seminar Room', time: '4:00 PM – 8:00 PM', branch: 'ECE', max: 6, members: [{ i: 'RJ', bg: '#A5523A' }, { i: 'PL', bg: '#5A3A7A' }], live: true },
+      { icon: '🔢', bg: '#F0E8FF', name: 'Linear Algebra Revision', subject: 'Engineering Mathematics', loc: 'Maths Dept Reading Room', time: 'Tomorrow · 10 AM', branch: 'Open to All', max: 10, members: [{ i: 'DP', bg: '#3A6EA5' }], live: false },
+    ];
+    const pollsData = [
+      { q: 'What should be the canteen menu improvement?', opts: ['More South Indian', 'More North Indian', 'Healthier choices', 'Better desserts'], votes: [120, 85, 210, 60], total: 475, voted: -1, creator: 'Student Council', time: '2 hr ago' },
+      { q: 'Best time for the Annual Sports Day?', opts: ['November', 'December', 'January', 'February'], votes: [180, 220, 150, 90], total: 640, voted: -1, creator: 'Sports Committee', time: '5 hr ago' },
+      { q: 'Should library extend to 11 PM?', opts: ['Yes definitely!', 'Yes weekdays only', 'No 9 PM is fine', 'Need 24hr access'], votes: [310, 195, 45, 280], total: 830, voted: -1, creator: 'Student Body', time: '1 day ago' },
+    ];
+    const confessionsData = [
+      { id: 'Anon #4821', icon: '😅', tag: 'academic', tagLabel: '📚 Academic', text: "I genuinely don't understand half of what's in the Networks syllabus and the exam is in 5 days. I've been watching the same 3 YouTube videos on repeat. Send help.", time: '12 min ago', likes: 47, relatable: 89 },
+      { id: 'Anon #2947', icon: '🏠', tag: 'hostel', tagLabel: '🏠 Hostel', text: "My roommate snores so loud I genuinely believe our room has its own weather system. I've considered relocating to the library at night.", time: '1 hr ago', likes: 156, relatable: 203 },
+      { id: 'Anon #7734', icon: '💬', tag: 'social', tagLabel: '💬 Social', text: "I saw my crush in the canteen today and immediately turned around and left without eating. I was there for 30 minutes waiting in line.", time: '2 hr ago', likes: 234, relatable: 312 },
+      { id: 'Anon #1156', icon: '😤', tag: 'rant', tagLabel: '😤 Rant', text: "The campus WiFi speeds during submission deadlines should be classified as a human rights violation. I don't make the rules.", time: '4 hr ago', likes: 410, relatable: 589 },
+      { id: 'Anon #3302', icon: '📚', tag: 'academic', tagLabel: '📚 Academic', text: "I thought I understood pointers in C. I was wrong. I am still wrong. I will always be wrong.", time: 'Yesterday', likes: 178, relatable: 267 },
+      { id: 'Anon #9981', icon: '💬', tag: 'social', tagLabel: '💬 Social', text: "To the person who always saves seats in the library with just a water bottle — I respect the hustle, I despise the practice.", time: 'Yesterday', likes: 302, relatable: 445 },
+    ];
+    const lfData = [
+      { icon: '🎧', status: 'lost', statusLabel: 'Lost', title: 'Sony WH-1000XM4 Headphones', desc: 'Black headphones in a black case. Last seen near CS Lab 3.', loc: 'CS Lab Building', cat: 'Electronics', time: '2 hr ago' },
+      { icon: '📔', status: 'found', statusLabel: 'Found', title: 'Blue Notebook – OS Notes', desc: 'Found near bench outside Library block. Has "Meera" written on cover.', loc: 'Library Entrance', cat: 'Books', time: '3 hr ago' },
+      { icon: '🪪', status: 'found', statusLabel: 'Found', title: 'Student ID Card', desc: 'Found in the canteen. Name: Rajesh Kumar. 2nd year ECE.', loc: 'Main Canteen', cat: 'ID / Cards', time: '5 hr ago' },
+      { icon: '⌚', status: 'lost', statusLabel: 'Lost', title: 'Fastrack Wrist Watch (Silver)', desc: 'Silver analog watch, lost between hostel block and main building.', loc: 'Hostel Block A area', cat: 'Personal Items', time: 'Yesterday' },
+      { icon: '📱', status: 'claimed', statusLabel: 'Claimed', title: 'Poco Phone – Black', desc: 'Phone was lost in seminar hall, returned to owner. Closed.', loc: 'Seminar Hall B', cat: 'Electronics', time: '2 days ago' },
+      { icon: '🎒', status: 'lost', statusLabel: 'Lost', title: 'Grey Backpack (Wildcraft)', desc: 'Grey Wildcraft bag with laptop inside (Dell). Very important. Please help!', loc: 'Cafeteria', cat: 'Personal Items', time: '1 hr ago' },
+    ];
+    const notifData = [
+      { icon: '✨', text: 'Arjun Varma sent you a connection request!', time: '2 min ago', unread: true },
+      { icon: '📥', text: 'Your OS Notes were downloaded 5 times today — you earned +25 pts!', time: '15 min ago', unread: true },
+      { icon: '📖', text: 'DBMS Exam Prep study room is now live. Join now!', time: '32 min ago', unread: true },
+      { icon: '🎉', text: 'TechFest Hackathon starts in 3 days. You RSVPed — don\'t forget!', time: '2 hr ago', unread: true },
+      { icon: '💬', text: 'Sneha Reddy replied to your message.', time: '4 hr ago', unread: true },
+      { icon: '🏆', text: 'You moved up to Rank #7 on the leaderboard!', time: 'Yesterday', unread: false },
+      { icon: '📢', text: 'New announcement: Library closing at 10 PM from Monday.', time: 'Yesterday', unread: false },
+    ];
+
+    // ── SPLASH ──
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('splash').classList.add('hide');
+      }, 2200);
+    });
+
+    // ── LIVE CLOCK ──
+    function updateClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+      const dateStr = now.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', weekday: 'short' });
+      ['live-time', 'ev-live-time'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = timeStr; });
+      const ld = document.getElementById('live-date'); if (ld) ld.textContent = dateStr;
+      // Update greeting
+      const hour = now.getHours();
+      const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+      const first = currentUser.name ? currentUser.name.split(' ')[0] : '';
+      const gEl = document.getElementById('dashboard-greeting');
+      if (gEl && first) gEl.innerHTML = `${greet}, ${first} <span class="greeting-wave">👋</span>`;
+      else if (gEl) gEl.innerHTML = `${greet} <span class="greeting-wave">👋</span>`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // ── NOTIFICATIONS ──
+    function renderNotifications() {
+      document.getElementById('notif-list').innerHTML = notifData.map((n, i) => `
+    <div class="notif-item ${n.unread ? 'unread' : ''}" onclick="readNotif(${i})">
+      <div class="notif-icon">${n.icon}</div>
+      <div class="notif-body">
+        <div class="notif-text">${n.text}</div>
+        <div class="notif-time">${n.time}</div>
+      </div>
+    </div>`).join('');
+      const cnt = notifData.filter(n => n.unread).length;
+      document.getElementById('notif-count').textContent = cnt;
+      document.getElementById('notif-count').style.display = cnt ? 'flex' : 'none';
+    }
+    function readNotif(i) { notifData[i].unread = false; renderNotifications(); }
+    function markAllRead() { notifData.forEach(n => n.unread = false); renderNotifications(); showToast('✓ All notifications marked as read'); closeNotifPanel(); }
+    function toggleNotifPanel() { document.getElementById('notif-panel').classList.toggle('open'); }
+    function closeNotifPanel() { document.getElementById('notif-panel').classList.remove('open'); }
+    document.addEventListener('click', e => {
+      const w = document.querySelector('.notif-wrapper');
+      if (w && !w.contains(e.target)) closeNotifPanel();
+      if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('open');
+    });
+
+    // ── AUTH ──
+    function switchAuthTab(tab, btn) {
+      document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + tab).classList.add('active');
+    }
+    function toggleInterest(el) { el.classList.toggle('selected'); }
+    function getInitials(name) {
+      return name.trim().split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+    }
+    function doLogin() {
+      const name = document.getElementById('login-name').value.trim();
+      const roll = document.getElementById('login-roll').value.trim();
+      const pass = document.getElementById('login-pass').value.trim();
+      if (!name) { showToast('⚠️ Please enter your name'); return; }
+      if (!roll) { showToast('⚠️ Please enter your roll number'); return; }
+      if (!pass) { showToast('⚠️ Please enter your password'); return; }
+      const dept = 'Computer Science & Engineering';
+      const year = '3rd Year';
+      transitionToApp(name, roll, dept, year);
+    }
+    function doSignup() {
+      const name = document.getElementById('su-name').value.trim();
+      const roll = document.getElementById('su-roll').value.trim();
+      const dept = document.getElementById('su-dept').value;
+      const year = document.getElementById('su-year').value;
+      if (!name) { showToast('⚠️ Please enter your name'); return; }
+      if (!roll) { showToast('⚠️ Please enter your roll number'); return; }
+      if (document.querySelectorAll('.interest-chip.selected').length < 3) { showToast('⚠️ Pick at least 3 interests!'); return; }
+      transitionToApp(name, roll, dept, year);
+    }
+    function transitionToApp(name, roll, dept, year) {
+      currentUser = { name, roll, initials: getInitials(name), dept, year };
+      // Show transition overlay
+      const lt = document.getElementById('login-transition');
+      document.getElementById('lt-welcome-text').textContent = `Welcome, ${name.split(' ')[0]}! 🎉`;
+      lt.classList.add('show');
+      setTimeout(() => {
+        lt.classList.remove('show');
+        document.getElementById('page-auth').classList.remove('active');
+        document.getElementById('page-app').classList.add('active');
+        updateUserUI();
+        renderAll();
+        showToast(`🎉 Welcome to Campus Connect, ${name.split(' ')[0]}!`);
+      }, 2000);
+    }
+    function updateUserUI() {
+      const { name, roll, initials, dept, year } = currentUser;
+      // Sidebar
+      document.getElementById('sidebar-name').textContent = name;
+      document.getElementById('sidebar-roll').textContent = `${roll} · ${year}`;
+      document.getElementById('sidebar-avatar').textContent = initials;
+      // Post avatar
+      const pa = document.getElementById('post-avatar');
+      if (pa) { pa.textContent = initials; }
+      // Profile
+      document.getElementById('profile-name-display').textContent = name;
+      document.getElementById('profile-roll-display').textContent = `${roll} · ${dept} · ${year} · Amrita Vishwa Vidyapeetham, Amaravati`;
+      document.getElementById('profile-avatar-xl').textContent = initials;
+      // Timetable label
+      const deptShort = dept.includes('Computer') ? 'CSE' : dept.includes('Electronic') ? 'ECE' : dept.includes('AI') ? 'AI & DS' : 'ENG';
+      const ttl = document.getElementById('tt-section-label');
+      if (ttl) ttl.textContent = `📍 ${deptShort} · ${year} · Sec B`;
+      // Greeting
+      updateClock();
+    }
+    function doLogout() {
+      document.getElementById('page-app').classList.remove('active');
+      document.getElementById('page-auth').classList.add('active');
+      currentUser = { name: '', roll: '', initials: '', dept: '', year: '' };
+      sectionHistory = [];
+    }
+
+    // ── DARK MODE ──
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      showToast('🎨 Theme changed to ' + theme);
+      closeModal('theme-modal');
+    }
+
+    function openEditProfileModal() {
+      document.getElementById('edit-name').value = currentUser.name || '';
+      document.getElementById('edit-roll').value = currentUser.roll || '';
+      if (currentUser.dept) document.getElementById('edit-dept').value = currentUser.dept;
+      if (currentUser.year) document.getElementById('edit-year').value = currentUser.year;
+      openModal('edit-profile-modal');
+    }
+
+    function saveProfile() {
+      const name = document.getElementById('edit-name').value.trim();
+      const roll = document.getElementById('edit-roll').value.trim();
+      const dept = document.getElementById('edit-dept').value;
+      const year = document.getElementById('edit-year').value;
+
+      if (!name) { showToast('⚠️ Please enter your name'); return; }
+      if (!roll) { showToast('⚠️ Please enter your roll number'); return; }
+
+      currentUser.name = name;
+      currentUser.roll = roll;
+      currentUser.initials = getInitials(name);
+      currentUser.dept = dept;
+      currentUser.year = year;
+
+      updateUserUI();
+      closeModal('edit-profile-modal');
+      showToast('✅ Profile updated successfully!');
+    }
+
+    function toggleDark() {
+      darkMode = !darkMode;
+      document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light');
+      document.getElementById('dark-btn').textContent = darkMode ? '☀️' : '🌙';
+      showToast(darkMode ? '🌙 Dark mode on' : '☀️ Light mode on');
+    }
+
+    // ── NAVIGATION ──
+    function showSection(id) {
+      if (id !== currentSection) sectionHistory.push(currentSection);
+      currentSection = id;
+      document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      const sec = document.getElementById('section-' + id);
+      if (sec) sec.classList.add('active');
+      const sectionMap = { dashboard: 'dashboard', matches: 'match', chat: 'messages', notes: 'notes hub', seniors: 'seniors', activity: 'activity', events: 'events', studyrooms: 'study rooms', timetable: 'timetable', polls: 'polls', confessions: 'confessions', lostandfound: 'lost', profile: 'profile' };
+      document.querySelectorAll('.nav-item').forEach(n => {
+        const txt = n.textContent.toLowerCase();
+        const key = sectionMap[id] || id;
+        if (txt.includes(key)) n.classList.add('active');
+      });
+      if (id === 'events') renderCalendar();
+      if (id === 'dashboard') renderDashboard();
+      closeSidebar();
+      window.scrollTo(0, 0);
+    }
+    function goBack() {
+      if (sectionHistory.length > 0) {
+        const prev = sectionHistory.pop();
+        currentSection = prev;
+        document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        const sec = document.getElementById('section-' + prev);
+        if (sec) sec.classList.add('active');
+        const sectionMap = { dashboard: 'dashboard', matches: 'match', chat: 'messages', notes: 'notes hub', seniors: 'seniors', activity: 'activity', events: 'events', studyrooms: 'study rooms', timetable: 'timetable', polls: 'polls', confessions: 'confessions', lostandfound: 'lost', profile: 'profile' };
+        document.querySelectorAll('.nav-item').forEach(n => {
+          const txt = n.textContent.toLowerCase();
+          const key = sectionMap[prev] || prev;
+          if (txt.includes(key)) n.classList.add('active');
+        });
+        if (prev === 'events') renderCalendar();
+        window.scrollTo(0, 0);
+      } else {
+        showSection('dashboard');
+      }
+    }
+
+    // ── SIDEBAR (MOBILE) ──
+    function openSidebar() {
+      document.getElementById('main-sidebar').classList.add('open');
+      document.getElementById('sidebar-overlay').classList.add('show');
+    }
+    function closeSidebar() {
+      document.getElementById('main-sidebar').classList.remove('open');
+      document.getElementById('sidebar-overlay').classList.remove('show');
+    }
+
+    // ── RENDER ALL ──
+    function renderAll() {
+      renderDashboard();
+      renderMatches();
+      renderNotes();
+      renderSeniors();
+      renderActivity();
+      renderChatList();
+      renderLeaderboard();
+      renderEvents();
+      renderStudyRooms();
+      renderTimetable();
+      renderPolls();
+      renderConfessions();
+      renderLF();
+      renderNotifications();
+    }
+
+    function renderDashboard() {
+      // Top matches
+      const dm = document.getElementById('dash-matches');
+      if (dm) dm.innerHTML = matchData.slice(0, 3).map(m => `
+    <div style="display:flex;align-items:center;gap:0.75rem;padding:0.5rem 0;border-bottom:1px solid var(--border);">
+      <div class="avatar" style="background:${m.bg};">${m.initials}</div>
+      <div style="flex:1;"><div style="font-weight:600;font-size:0.88rem;">${m.name}</div><div style="font-size:0.72rem;color:var(--text-soft);">${m.branch} · ${m.year}</div></div>
+      <span style="background:${m.score >= 90 ? '#1A7A4A' : 'var(--maroon)'};color:white;font-size:0.68rem;font-weight:700;padding:3px 7px;border-radius:20px;">${m.score}%</span>
+    </div>`).join('');
+      // Events
+      const de = document.getElementById('dash-events');
+      if (de) de.innerHTML = eventsData.slice(0, 3).map(e => `
+    <div style="display:flex;gap:0.75rem;align-items:center;">
+      <div style="background:var(--maroon);color:white;border-radius:8px;padding:0.4rem 0.55rem;text-align:center;min-width:44px;flex-shrink:0;">
+        <div style="font-size:1.1rem;font-weight:700;line-height:1;">${e.day}</div>
+        <div style="font-size:0.58rem;letter-spacing:1px;">${e.month}</div>
+      </div>
+      <div style="flex:1;"><div style="font-weight:600;font-size:0.85rem;">${e.title}</div><div style="font-size:0.72rem;color:var(--text-soft);">${e.venue}</div></div>
+      <span class="event-badge ev-${e.cat}">${e.catLabel}</span>
+    </div>`).join('');
+      // Activity
+      const da = document.getElementById('dash-activity');
+      if (da) da.innerHTML = activityData.slice(0, 3).map((a, i) => `
+    <div style="display:flex;align-items:center;gap:0.75rem;padding:0.5rem;background:var(--page-bg);border-radius:var(--radius-sm);">
+      <span style="font-size:1.2rem;">${a.type === 'canteen' ? '🍔' : a.type === 'study' ? '📖' : a.type === 'sport' ? '⚽' : '🎉'}</span>
+      <div style="flex:1;"><span style="font-weight:600;font-size:0.85rem;">${a.user}</span> <span style="color:var(--text-soft);font-size:0.82rem;">— ${a.msg.slice(0, 60)}...</span></div>
+      <button class="join-btn" onclick="joinActivity(this)">Join</button>
+    </div>`).join('');
+    }
+
+    function renderMatches() {
+      const g = document.getElementById('matches-grid');
+      if (!g) return;
+      g.innerHTML = matchData.map(m => `
+    <div class="match-card fade-in">
+      <div class="match-score ${m.score >= 90 ? 'high' : ''}">${m.score}%</div>
+      <div class="match-top">
+        <div class="avatar-lg" style="background:${m.bg};">${m.initials}</div>
+        <div><div style="font-weight:600;font-size:0.95rem;">${m.name}</div><div style="font-size:0.75rem;color:var(--text-soft);margin-top:2px;">${m.branch} · ${m.year}</div></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.3rem;margin-top:0.5rem;">${m.interests.map(i => `<span class="tag">${i}</span>`).join('')}</div>
+      <button class="connect-btn" onclick="connectStudent(this,'${m.name}')">+ Connect</button>
+    </div>`).join('');
+    }
+
+    function renderNotes() {
+      const g = document.getElementById('notes-grid');
+      if (!g) return;
+      g.innerHTML = notesData.map(n => `
+    <div class="note-card fade-in">
+      <div class="note-icon" style="background:${n.bg};">${n.icon}</div>
+      <div class="note-title">${n.title}</div>
+      <div class="note-meta">${n.sub} · ${n.branch} · ${n.semester}</div>
+      <div class="note-stats"><span>📥 ${n.downloads}</span><span>⭐ ${n.rating}</span><span>👤 ${n.uploader}</span></div>
+      <button class="download-btn" onclick="downloadNote(this,'${n.title}')">📥 Download (Free)</button>
+    </div>`).join('');
+    }
+
+    function renderSeniors() {
+      const g = document.getElementById('seniors-grid');
+      if (!g) return;
+      g.innerHTML = seniorData.map(s => `
+    <div class="senior-card fade-in">
+      <div style="display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:0.75rem;">
+        <div style="width:50px;height:50px;border-radius:50%;background:${s.bg};display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:700;color:white;flex-shrink:0;">${s.initials}</div>
+        <div style="flex:1;"><div style="font-weight:600;font-size:0.92rem;">${s.name}</div><div style="font-size:0.72rem;color:var(--text-soft);margin-top:2px;">${s.branch}</div><div style="font-size:0.7rem;color:var(--maroon);font-weight:600;margin-top:3px;">✅ ${s.placed}</div></div>
+        <span class="senior-badge ${s.badge}">${s.badge === 'yr4' ? '4th Year' : s.badge === 'yr3' ? '3rd Year' : '2nd Year'}</span>
+      </div>
+      <div class="expertise-tags">${s.expertise.map(e => `<span class="exp-tag">${e}</span>`).join('')}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div class="rating"><span class="stars">★★★★★</span> ${s.rating} (${s.reviews})</div>
+        <button class="connect-btn" style="width:auto;padding:0.35rem 0.85rem;margin-top:0;" onclick="showToast('💬 Opening chat with ${s.name}...')">Message</button>
+      </div>
+    </div>`).join('');
+    }
+
+    function renderActivity() {
+      const g = document.getElementById('activity-feed');
+      if (!g) return;
+      g.innerHTML = activityData.map(a => `
+    <div class="activity-post fade-in">
+      <div style="display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:0.75rem;">
+        <div style="width:38px;height:38px;border-radius:50%;background:${a.bg};display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:0.82rem;flex-shrink:0;">${a.initials}</div>
+        <div style="flex:1;"><div style="font-weight:600;font-size:0.88rem;">${a.user}</div><div style="font-size:0.7rem;color:var(--text-muted);margin-top:2px;">${a.time}</div></div>
+        <span class="activity-type type-${a.type}">${a.typeLabel}</span>
+      </div>
+      <div class="post-msg">${a.msg}</div>
+      <div style="display:flex;align-items:center;gap:1rem;"><span style="font-size:0.73rem;color:var(--text-muted);">👥 ${a.joins} joining</span><button class="join-btn" onclick="joinActivity(this)">Join</button></div>
+    </div>`).join('');
+    }
+
+    function renderChatList() {
+      const g = document.getElementById('chat-list');
+      if (!g) return;
+      g.innerHTML = chatData.map((c, i) => `
+    <div class="chat-item ${i === 0 ? 'active' : ''}" onclick="selectChat(this,'${c.name}','${c.initials}','${c.bg}')">
+      <div class="chat-avatar" style="background:${c.bg};">${c.initials}</div>
+      <div style="flex:1;min-width:0;">
+        <div class="chat-name">${c.name} ${c.unread ? '<span style="width:7px;height:7px;background:var(--maroon-soft);border-radius:50%;display:inline-block;margin-left:4px;vertical-align:middle;"></span>' : ''}</div>
+        <div class="chat-preview">${c.preview}</div>
+      </div>
+      <div class="chat-time">${c.time}</div>
+    </div>`).join('');
+    }
+
+    function renderLeaderboard() {
+      const g = document.getElementById('leaderboard-full');
+      if (!g) return;
+      const all = [...leaderboardData, { initials: currentUser.initials || '??', bg: 'var(--gold)', name: (currentUser.name || 'You') + ' (You)', notes: 12, pts: 340, isMe: true }];
+      all.sort((a, b) => b.pts - a.pts);
+      g.innerHTML = all.map((l, i) => `
+    <div class="leaderboard-item">
+      <div class="rank ${i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : 'other'}">${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</div>
+      <div style="width:32px;height:32px;border-radius:50%;background:${l.bg};display:flex;align-items:center;justify-content:center;font-weight:700;color:${l.isMe ? 'var(--maroon-dark)' : 'white'};font-size:0.75rem;flex-shrink:0;">${l.initials}</div>
+      <div style="flex:1;"><div style="font-size:0.85rem;font-weight:${l.isMe ? '700' : '600'};color:${l.isMe ? 'var(--maroon)' : 'var(--text-dark)'};">${l.name}</div><div style="font-size:0.7rem;color:var(--text-soft);">${l.notes} notes</div></div>
+      <span class="lb-pts" style="${l.isMe ? 'color:var(--gold);' : ''}">${l.pts}</span>
+      <div class="lb-bar"><div class="lb-fill" style="width:${Math.round(l.pts / 8.2)}%"></div></div>
+    </div>`).join('');
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById('cal-grid');
+      if (!grid) return;
+      const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+      const eventDays = [27, 28, 29, 30];
+      let html = days.map(d => `<div class="cal-day-header">${d}</div>`).join('');
+      const startDay = 3;
+      for (let i = 0; i < startDay; i++) html += `<div class="cal-day other-month"><div class="day-num">${28 + i}</div></div>`;
+      for (let d = 1; d <= 30; d++) {
+        const isToday = d === 24;
+        const hasEv = eventDays.includes(d);
+        html += `<div class="cal-day ${isToday ? 'today' : ''} ${hasEv ? 'has-event' : ''}" onclick="showToast('📅 ${d} April 2026')"><div class="day-num">${d}</div></div>`;
+      }
+      grid.innerHTML = html;
+      const lbl = document.getElementById('cal-month-label');
+      if (lbl) lbl.textContent = 'April 2026';
+    }
+
+    function renderEvents() {
+      const g = document.getElementById('events-list');
+      if (!g) return;
+      g.innerHTML = eventsData.map(e => `
+    <div class="event-card fade-in">
+      <div class="event-date-box"><div class="ev-day">${e.day}</div><div class="ev-month">${e.month}</div></div>
+      <div class="event-info" style="flex:1;">
+        <h4>${e.title}</h4>
+        <p>📍 ${e.venue}</p>
+        <span class="event-badge ev-${e.cat}">${e.catLabel}</span>
+      </div>
+      <button class="rsvp-btn ${e.rsvp ? 'rsvped' : ''}" onclick="rsvpEvent(this)">${e.rsvp ? '✓ Going' : 'RSVP'}</button>
+    </div>`).join('');
+    }
+
+    function renderStudyRooms() {
+      const g = document.getElementById('study-rooms-grid');
+      if (!g) return;
+      g.innerHTML = studyRoomsData.map(r => `
+    <div class="study-room-card fade-in">
+      <div style="display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:0.75rem;">
+        <div class="room-icon" style="background:${r.bg};">${r.icon}</div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+            <div class="room-title">${r.name}</div>
+            ${r.live ? '<div class="live-badge"><div class="live-dot"></div>Live</div>' : '<span style="font-size:0.65rem;color:var(--text-muted);font-weight:600;">Scheduled</span>'}
+          </div>
+          <div class="room-subject">${r.subject}</div>
+        </div>
+      </div>
+      <div class="room-meta"><span>📍 ${r.loc}</span><span>⏰ ${r.time}</span><span>🏷️ ${r.branch}</span></div>
+      <div style="display:flex;align-items:center;margin-bottom:0.75rem;">
+        ${r.members.map(m => `<div class="room-member-av" style="background:${m.bg};">${m.i}</div>`).join('')}
+        <span class="room-member-count">${r.members.length}/${r.max}</span>
+      </div>
+      <button class="join-room-btn" onclick="joinRoom(this,'${r.name}')">🚪 Join Room</button>
+    </div>`).join('');
+    }
+
+    function renderTimetable() {
+      const table = document.getElementById('timetable-table');
+      if (!table) return;
+      const days = ['Time', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+      const slots = [
+        { time: '9:00 AM', classes: { Monday: { n: 'Data Structures', r: 'CS-101', t: '' }, Tuesday: { n: 'OS Lab', r: 'CS-Lab2', t: 'lab' }, Wednesday: { n: 'DBMS', r: 'CS-201', t: '' }, Thursday: { n: 'Free', r: '', t: 'free' }, Friday: { n: 'DSA', r: 'CS-101', t: '' } } },
+        { time: '10:00 AM', classes: { Monday: { n: 'DBMS', r: 'CS-201', t: '' }, Tuesday: { n: 'Maths', r: 'LH-3', t: '' }, Wednesday: { n: 'OS', r: 'CS-301', t: '' }, Thursday: { n: 'Networks', r: 'CS-401', t: '' }, Friday: { n: 'Maths', r: 'LH-3', t: '' } } },
+        { time: '11:00 AM', classes: { Monday: { n: 'Free', r: '', t: 'free' }, Tuesday: { n: 'DBMS', r: 'CS-201', t: '' }, Wednesday: { n: 'Free', r: '', t: 'free' }, Thursday: { n: 'OS', r: 'CS-301', t: '' }, Friday: { n: 'Networks', r: 'CS-401', t: '' } } },
+        { time: '12:00 PM', classes: { Monday: { n: 'Networks', r: 'CS-401', t: '' }, Tuesday: { n: 'Free', r: '', t: 'free' }, Wednesday: { n: 'Maths', r: 'LH-3', t: '' }, Thursday: { n: 'DBMS Lab', r: 'CS-Lab1', t: 'lab' }, Friday: { n: 'Free', r: '', t: 'free' } } },
+        { time: '2:00 PM', classes: { Monday: { n: 'OS', r: 'CS-301', t: '' }, Tuesday: { n: 'Networks Lab', r: 'CS-Lab3', t: 'lab' }, Wednesday: { n: 'Data Structures', r: 'CS-101', t: '' }, Thursday: { n: 'Free', r: '', t: 'free' }, Friday: { n: 'OS Lab', r: 'CS-Lab2', t: 'lab' } } },
+        { time: '3:00 PM', classes: { Monday: { n: 'Maths', r: 'LH-3', t: '' }, Tuesday: { n: 'Free', r: '', t: 'free' }, Wednesday: { n: 'Networks', r: 'CS-401', t: '' }, Thursday: { n: 'Data Structures', r: 'CS-101', t: '' }, Friday: { n: 'Free', r: '', t: 'free' } } },
+      ];
+      let html = '<tr>' + days.map(d => `<th>${d}</th>`).join('') + '</tr>';
+      slots.forEach(s => {
+        html += `<tr><td class="time-col">${s.time}</td>`;
+        ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].forEach(d => {
+          const c = s.classes[d];
+          if (c.t === 'free') html += `<td><div class="class-block free"><div class="class-name">Free</div></div></td>`;
+          else html += `<td onclick="showToast('🔔 Reminder set for ${c.n}!')"><div class="class-block ${c.t}"><div class="class-name">${c.n}</div>${c.r ? `<div class="class-room">${c.r}</div>` : ''}</div></td>`;
+        });
+        html += '</tr>';
+      });
+      table.innerHTML = html;
+      document.getElementById('today-classes').innerHTML = `
+    <div style="display:flex;gap:0.75rem;align-items:center;padding:0.6rem;background:var(--maroon-tint);border-radius:var(--radius-sm);margin-bottom:0.5rem;">
+      <span style="font-size:1.1rem;">📊</span>
+      <div style="flex:1;"><div style="font-weight:600;font-size:0.88rem;">Data Structures</div><div style="font-size:0.72rem;color:var(--text-soft);">9:00 AM · Room CS-101</div></div>
+      <button onclick="showToast('🔔 Reminder set!')" style="padding:0.3rem 0.7rem;background:var(--maroon);color:white;border:none;border-radius:20px;font-size:0.72rem;cursor:pointer;font-family:'DM Sans',sans-serif;">Remind</button>
+    </div>
+    <div style="display:flex;gap:0.75rem;align-items:center;padding:0.6rem;background:#E8F4FF;border-radius:var(--radius-sm);margin-bottom:0.5rem;">
+      <span style="font-size:1.1rem;">🗄️</span>
+      <div style="flex:1;"><div style="font-weight:600;font-size:0.88rem;">DBMS</div><div style="font-size:0.72rem;color:var(--text-soft);">10:00 AM · Room CS-201</div></div>
+      <button onclick="showToast('🔔 Reminder set!')" style="padding:0.3rem 0.7rem;background:#1A5DAD;color:white;border:none;border-radius:20px;font-size:0.72rem;cursor:pointer;font-family:'DM Sans',sans-serif;">Remind</button>
+    </div>
+    <div style="display:flex;gap:0.75rem;align-items:center;padding:0.6rem;background:#E8FFE8;border-radius:var(--radius-sm);">
+      <span style="font-size:1.1rem;">🌐</span>
+      <div style="flex:1;"><div style="font-weight:600;font-size:0.88rem;">Networks</div><div style="font-size:0.72rem;color:var(--text-soft);">12:00 PM · Room CS-401</div></div>
+      <button onclick="showToast('🔔 Reminder set!')" style="padding:0.3rem 0.7rem;background:#1A6B1A;color:white;border:none;border-radius:20px;font-size:0.72rem;cursor:pointer;font-family:'DM Sans',sans-serif;">Remind</button>
+    </div>`;
+    }
+
+    function renderPolls() {
+      const g = document.getElementById('polls-grid');
+      if (!g) return;
+      g.innerHTML = pollsData.map((p, pi) => `
+    <div class="poll-card fade-in">
+      <div class="poll-question">${p.q}</div>
+      ${p.opts.map((o, oi) => {
+        const pct = Math.round((p.votes[oi] / p.total) * 100);
+        return `<div class="poll-option ${p.voted === oi ? 'voted' : ''}" onclick="votePoll(${pi},${oi})">
+          <div class="poll-fill" style="width:${p.voted >= 0 ? pct : 0}%"></div>
+          <span class="option-text">${o}</span>
+          ${p.voted >= 0 ? `<span class="option-pct">${pct}%</span>` : ''}
+        </div>`;
+      }).join('')}
+      <div class="poll-meta"><span>👤 ${p.creator}</span><span>🗳️ ${p.total} votes · ${p.time}</span></div>
+    </div>`).join('');
+    }
+
+    function renderConfessions() {
+      const g = document.getElementById('confessions-grid');
+      if (!g) return;
+      g.innerHTML = confessionsData.map((c, ci) => `
+    <div class="confession-card fade-in">
+      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+        <div class="anon-avatar">${c.icon}</div>
+        <span class="confession-id">${c.id}</span>
+        <span class="tag-filter conf-${c.tag}">${c.tagLabel}</span>
+        <span class="confession-time">${c.time}</span>
+      </div>
+      <div class="confession-body">${c.text}</div>
+      <div style="display:flex;gap:0.75rem;">
+        <button class="reaction-btn" onclick="reactConf(this)">❤️ ${c.likes}</button>
+        <button class="reaction-btn" onclick="reactConf(this)">😂 ${c.relatable}</button>
+      </div>
+    </div>`).join('');
+    }
+
+    function renderLF() {
+      const g = document.getElementById('lf-grid');
+      if (!g) return;
+      g.innerHTML = lfData.map(item => `
+    <div class="lf-card fade-in">
+      <div style="display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:0.75rem;">
+        <div class="lf-img">${item.icon}</div>
+        <div style="flex:1;">
+          <span class="lf-status status-${item.status}">${item.status === 'lost' ? '🔴' : item.status === 'found' ? '🟢' : '✅'} ${item.statusLabel}</span>
+          <div class="lf-title" style="margin-top:0.35rem;">${item.title}</div>
+        </div>
+      </div>
+      <div class="lf-desc">${item.desc}</div>
+      <div class="lf-location">📍 ${item.loc} · ${item.time}</div>
+      ${item.status !== 'claimed' ? `<button class="lf-contact-btn" onclick="showToast('📨 Contacting poster anonymously...')">📨 Contact Poster</button>` : '<div style="margin-top:0.75rem;text-align:center;font-size:0.78rem;color:#1A6B1A;font-weight:600;">✅ Item Claimed</div>'}
+    </div>`).join('');
+    }
+
+    // ── INTERACTIONS ──
+    function connectStudent(btn, name) {
+      if (btn.classList.contains('connected')) return;
+      btn.classList.add('connected'); btn.textContent = '✓ Connected';
+      showToast('🤝 Connected with ' + name + '!');
+    }
+    function downloadNote(btn, title) {
+      btn.textContent = '✓ Downloaded'; btn.style.background = 'var(--maroon)'; btn.style.color = 'white';
+      showToast('📥 Downloaded "' + title + '" · Contributor earned +5 pts!');
+    }
+    function joinActivity(btn) {
+      if (btn.classList.contains('joined')) return;
+      btn.classList.add('joined'); btn.textContent = '✓ Joined!';
+      showToast("🙌 You're in! See you there.");
+    }
+    function selectChat(el, name, initials, bg) {
+      document.querySelectorAll('.chat-item').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('chat-hdr-av').style.background = bg;
+      document.getElementById('chat-hdr-av').textContent = initials;
+      document.getElementById('chat-hdr-name').textContent = name;
+    }
+    function setChatMode(mode, btn) {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); chatMode = mode;
+      document.getElementById('anon-badge').style.display = mode === 'anon' ? 'block' : 'none';
+      showToast(mode === 'anon' ? '🕵️ Anonymous mode — identity hidden.' : '👤 Normal mode.');
+    }
+    function sendMessage() {
+      const input = document.getElementById('msg-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const container = document.getElementById('messages-container');
+      const div = document.createElement('div');
+      div.className = 'msg sent';
+      div.innerHTML = `<div class="msg-bubble">${text}${chatMode === 'anon' ? ' 🕵️' : ''}</div><div class="msg-time">Just now</div>`;
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+      input.value = '';
+      setTimeout(() => {
+        const replies = ['That sounds great! 🙌', 'Interesting, tell me more!', 'Sure, let\'s plan it!', '😄 Count me in!', 'Let\'s connect soon!'];
+        const reply = document.createElement('div');
+        reply.className = 'msg recv';
+        reply.innerHTML = `<div class="msg-bubble">${replies[Math.floor(Math.random() * replies.length)]}</div><div class="msg-time">Just now</div>`;
+        container.appendChild(reply);
+        container.scrollTop = container.scrollHeight;
+      }, 1200);
+    }
+    function selectPostType(btn, type) {
+      document.querySelectorAll('.type-select-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); currentPostType = type;
+    }
+    function submitPost() {
+      const text = document.getElementById('post-text').value.trim();
+      if (!text) { showToast('⚠️ Write something before posting!'); return; }
+      const typeMap = { canteen: '🍔 Canteen', study: '📖 Study', event: '🎉 Event', sport: '⚽ Sport', canon: '📢 Post' };
+      const userName = currentUser.name || 'You';
+      const userInit = currentUser.initials || '??';
+      activityData.unshift({ user: userName, initials: userInit, bg: 'var(--gold)', type: currentPostType || 'study', typeLabel: typeMap[currentPostType || 'study'], msg: text, time: 'Just now', joins: 0 });
+      renderActivity();
+      document.getElementById('post-text').value = '';
+      showToast('📢 Activity posted!');
+    }
+    function rsvpEvent(btn) {
+      const wasRsvped = btn.classList.contains('rsvped');
+      btn.classList.toggle('rsvped');
+      btn.textContent = wasRsvped ? 'RSVP' : '✓ Going';
+      showToast(wasRsvped ? 'Removed from your events.' : "🎉 You're going!");
+    }
+    function votePoll(pi, oi) {
+      if (pollsData[pi].voted >= 0) return;
+      pollsData[pi].voted = oi; pollsData[pi].votes[oi]++;
+      renderPolls(); showToast('🗳️ Vote recorded!');
+    }
+    function reactConf(btn) {
+      btn.classList.toggle('reacted');
+      showToast(btn.classList.contains('reacted') ? '❤️ Reaction added!' : 'Reaction removed.');
+    }
+    function joinRoom(btn, name) {
+      btn.textContent = '✓ Joined!'; btn.style.background = '#1A7A4A';
+      showToast('📖 Joined "' + name + '"! See you in the room.');
+    }
+    function setFilter(btn) {
+      btn.parentElement.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // ── MODALS ──
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function addEvent() {
+      const name = document.getElementById('ev-name').value.trim();
+      const date = document.getElementById('ev-date').value;
+      const venue = document.getElementById('ev-venue').value.trim();
+      const cat = document.getElementById('ev-cat').value;
+      if (!name) { showToast('⚠️ Enter an event name'); return; }
+      const catMap = { tech: '🖥️ Tech', cultural: '🎭 Cultural', sports: '⚽ Sports', academic: '📚 Academic' };
+      const d = date ? new Date(date + 'T00:00:00') : new Date();
+      eventsData.unshift({ day: d.getDate(), month: d.toLocaleString('default', { month: 'short' }).toUpperCase(), title: name, venue: venue || 'TBD', cat, catLabel: catMap[cat], rsvp: false });
+      renderEvents(); closeModal('event-modal');
+      ['ev-name', 'ev-venue'].forEach(id => document.getElementById(id).value = '');
+      showToast('📅 Event "' + name + '" added!');
+    }
+
+    function createStudyRoom() {
+      const name = document.getElementById('room-name').value.trim();
+      const subj = document.getElementById('room-subj').value.trim();
+      const loc = document.getElementById('room-loc').value.trim();
+      const max = document.getElementById('room-max').value;
+      const branch = document.getElementById('room-branch').value;
+      if (!name) { showToast('⚠️ Enter a room name'); return; }
+      const icons = ['📚', '🔬', '💻', '📊', '⚡', '🤖'];
+      const bgs = ['#FFF3D0', '#E8F4FF', '#F0E8FF', '#E8FFE8', '#FFF0E0'];
+      studyRoomsData.unshift({ icon: icons[Math.floor(Math.random() * icons.length)], bg: bgs[Math.floor(Math.random() * bgs.length)], name, subject: subj || 'General', loc: loc || 'TBD', time: 'Now', branch, max: parseInt(max), members: [{ i: currentUser.initials || '??', bg: 'var(--gold)' }], live: true });
+      renderStudyRooms(); closeModal('study-modal');
+      ['room-name', 'room-subj', 'room-loc'].forEach(id => document.getElementById(id).value = '');
+      showToast('📖 Study room "' + name + '" created!');
+    }
+
+    function createPoll() {
+      const q = document.getElementById('poll-q').value.trim();
+      const o1 = document.getElementById('poll-opt-1').value.trim();
+      const o2 = document.getElementById('poll-opt-2').value.trim();
+      if (!q || !o1 || !o2) { showToast('⚠️ Add a question and at least 2 options'); return; }
+      const opts = [o1, o2, document.getElementById('poll-opt-3').value.trim(), document.getElementById('poll-opt-4').value.trim()].filter(Boolean);
+      pollsData.unshift({ q, opts, votes: opts.map(() => 0), total: 0, voted: -1, creator: currentUser.name || 'You', time: 'Just now' });
+      renderPolls(); closeModal('poll-modal');
+      ['poll-q', 'poll-opt-1', 'poll-opt-2', 'poll-opt-3', 'poll-opt-4'].forEach(id => document.getElementById(id).value = '');
+      showToast('📊 Poll launched!');
+    }
+
+    function postConfession() {
+      const text = document.getElementById('conf-text').value.trim();
+      const tag = document.getElementById('conf-tag').value;
+      if (!text) { showToast('⚠️ Write your confession first'); return; }
+      const tagMap = { academic: '📚 Academic', hostel: '🏠 Hostel', social: '💬 Social', rant: '😤 Rant' };
+      const icons = ['😅', '😂', '🤔', '😭', '🙈', '😤', '💭', '🎭'];
+      confNum++;
+      confessionsData.unshift({ id: 'Anon #' + confNum, icon: icons[Math.floor(Math.random() * icons.length)], tag, tagLabel: tagMap[tag], text, time: 'Just now', likes: 0, relatable: 0 });
+      renderConfessions(); closeModal('confession-modal');
+      document.getElementById('conf-text').value = '';
+      showToast('🎭 Posted anonymously! Your identity is safe.');
+    }
+
+    function postLF() {
+      const item = document.getElementById('lf-item').value.trim();
+      const desc = document.getElementById('lf-desc').value.trim();
+      const loc = document.getElementById('lf-loc').value.trim();
+      const status = document.getElementById('lf-status').value;
+      const cat = document.getElementById('lf-cat').value;
+      if (!item) { showToast('⚠️ Enter item name'); return; }
+      const icons = { Electronics: '📱', 'Books / Notes': '📔', 'Personal Items': '🎒', 'ID / Cards': '🪪', Clothing: '👕', Other: '📦' };
+      lfData.unshift({ icon: icons[cat] || '📦', status, statusLabel: status === 'lost' ? 'Lost' : 'Found', title: item, desc: desc || 'No description', loc: loc || 'Unknown', cat, time: 'Just now' });
+      renderLF(); closeModal('lf-modal');
+      ['lf-item', 'lf-desc', 'lf-loc'].forEach(id => document.getElementById(id).value = '');
+      showToast((status === 'lost' ? '🔴' : '🟢') + ' "' + item + '" posted!');
+    }
+
+    // ── TOAST ──
+    let toastTimer;
+    function showToast(msg) {
+      clearTimeout(toastTimer);
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+    }
+  </script>
+</body>
+
+</html>
